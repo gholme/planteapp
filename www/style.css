@@ -185,6 +185,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 }
 .picbtn.add { right: 6px; font-size: 1.6rem; font-weight: 700; }
 .picbtn.del { left: 6px; }
+.picbtn.star { top: auto; bottom: 8px; right: 8px; width: 52px; height: 52px; font-size: 1.7rem; color: #ffd54a; }
+.picbtn.star.on { background: rgba(0, 0, 0, .7); box-shadow: 0 0 0 3px #ffd54a; }
 .picbtn:active, .rowbtn:active { transform: scale(.92); }
 .plist li.prow { display: flex; align-items: center; gap: 6px; }
 .plist li.prow > a { flex: 1; min-width: 0; }
@@ -194,6 +196,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
   font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1; cursor: pointer;
 }
 .rowbtn.del { background: var(--bad-soft); font-size: 1rem; font-weight: 400; }
+.rowbtn.star { background: none; color: var(--muted, #888); font-weight: 400; }
+.rowbtn.star.on { color: #e0a800; border-color: #e0a800; }
 .strip { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 10px; }
 .strip button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 9px; background: none; cursor: pointer; }
 .strip button.on { border-color: var(--accent); }
@@ -243,6 +247,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 .sources li { margin: 4px 0; }
 .sources a { color: var(--accent); }
 .infodot { color: var(--accent); font-weight: 700; }
+.review .pic { margin: -4px -4px 10px; }
+.review .revimg { display: block; width: 100%; height: 62vh; min-height: 260px; object-fit: cover; border-radius: 12px; }
+.review .noimg.revimg { display: grid; place-items: center; font-size: 4rem; background: var(--soft, rgba(127,127,127,.12)); }
+.review .pic { cursor: pointer; }
+.revhint { display: block; width: 100%; min-height: 48px; margin: 4px 0; padding: 10px; border: 2px dashed var(--line, rgba(127,127,127,.35)); border-radius: 12px; background: none; color: inherit; font: inherit; opacity: .8; cursor: pointer; }
+.revname { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.5rem; font-weight: 700; text-align: left; cursor: pointer; }
 .sjekkcard { border-left: 4px solid var(--warn); }
 .plist .names .small { white-space: normal; }
 

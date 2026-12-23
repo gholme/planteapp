@@ -66,6 +66,11 @@ på siden «Om bildene» i appen). Bytte et bilde:
   Bildene krympes til maks 1024 px og lagres i IndexedDB på telefonen. De er ikke med i sikkerhetskopien ennå.
 - Planter med egne bilder regnes som «Finnes på skolen»: eget filter i plantelisten og «Bare planter fra skolen»
   på startsiden. «Vis egne bilder i testen» velger egne bilder framfor Wikipedia-bildene.
+- 🌱 Gjennomgang: samme filter som plantelisten, og så én plante om gangen med stort bilde. Trykk på bildet for
+  å se det norske navnet, og trykk på navnet for å se det latinske. Sveip eller Forrige/Neste for å bla.
+  ☆/⭐ nede til høyre på bildet legger planten i «Usikker»-lista (planter Erik vil øve mer på). Lista har eget
+  filter, et valg på startsiden («Bare Usikker-lista») og er med i sikkerhetskopien. Den gamle merkingen av
+  usikre navn i lista heter nå «sjekk navn».
 - ❓ Spør på skolen: planter der kildene er usikre eller ikke stemmer med lista, har en boks med spørsmål på
   plantesiden og et eget filter i plantelisten. Svarene kan skrives i Merknad, eller i arket «Spør på skolen»
   i `Kontrolliste_planteinfo.xlsx`.

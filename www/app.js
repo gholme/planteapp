@@ -335,8 +335,9 @@
     return {
       plants: null, // null = bruk originallisten
       progress: {},
-      settings: { mode: 'mc', dir: 'mix', groups: [], size: 15, newPer: 8, includeUnsure: true, autoSpeak: true, sone: 0, ownPhotos: true, onlySchool: false },
-      streak: { last: null, count: 0 }
+      settings: { mode: 'mc', dir: 'mix', groups: [], size: 15, newPer: 8, includeUnsure: true, autoSpeak: true, sone: 0, ownPhotos: true, onlySchool: false, onlyStar: false },
+      streak: { last: null, count: 0 },
+      star: {} // ⭐ «Usikker»-lista: plante-id → tidspunkt
     };
   }
   function loadState() {
@@ -347,7 +348,8 @@
       plants: Array.isArray(s.plants) ? s.plants : null,
       progress: s.progress && typeof s.progress === 'object' ? s.progress : {},
       settings: Object.assign(d.settings, s.settings || {}),
-      streak: Object.assign(d.streak, s.streak || {})
+      streak: Object.assign(d.streak, s.streak || {}),
+      star: s.star && typeof s.star === 'object' ? s.star : {}
     };
   }
   var state = loadState();
@@ -378,15 +380,31 @@
   function activePool() {
     var g = state.settings.groups;
     var school = state.settings.onlySchool && schoolCount() > 0;
+    var star = state.settings.onlyStar && starCount() > 0;
     return plants().filter(function (p) {
       return usable(p) &&
         (!school || hasOwn(p)) &&
+        (!star || isStar(p)) &&
         (state.settings.includeUnsure || p.status !== 'sjekk') &&
         (!g.length || g.indexOf(p.gruppe) >= 0);
     });
   }
   // Planter med egne bilder = planter som finnes på skolen.
   function schoolCount() { return plants().filter(function (p) { return usable(p) && hasOwn(p); }).length; }
+  // ⭐ «Usikker»: planter Erik vil øve mer på.
+  function isStar(p) { return !!state.star[p.id]; }
+  function starCount() { return plants().filter(function (p) { return usable(p) && isStar(p); }).length; }
+  function toggleStar(id) {
+    var p = findPlant(id); if (!p) return;
+    if (state.star[id]) delete state.star[id]; else state.star[id] = Date.now();
+    save();
+    toast(state.star[id] ? '⭐ Lagt i «Usikker»' : 'Tatt ut av «Usikker»');
+  }
+  function starBtn(p, cls) {
+    var on = isStar(p);
+    return '<button type="button" class="' + (cls || 'picbtn') + ' star' + (on ? ' on' : '') + '" data-act="star" data-id="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="' +
+      (on ? 'Ta ut av Usikker' : 'Legg i Usikker') + '">' + (on ? '⭐' : '☆') + '</button>';
+  }
   function prog(id) { return state.progress[id]; }
   function box(id) { var p = prog(id); return p ? p.box : -1; }
 
@@ -573,6 +591,7 @@
     var groups = allGroups();
     var nSchool = schoolCount();
     var schoolOn = st.onlySchool && nSchool > 0;
+    var nStar = starCount(), starOn = st.onlyStar && nStar > 0;
 
     var html =
       '<h1>🌿 Planteøving</h1>' +
@@ -609,17 +628,18 @@
       (nSchool
         ? '<div class="chips" style="margin-top:8px"><button class="chip' + (st.onlySchool ? ' on' : '') + '" data-act="school" aria-pressed="' + !!st.onlySchool + '">📷 Bare planter fra skolen (' + nSchool + ')</button></div>'
         : (canPhoto ? '<p class="small muted" style="margin-top:10px">📷 Tips: trykk ＋ på et plantebilde for å legge til ditt eget bilde.</p>' : '')) +
+      (nStar ? '<div class="chips" style="margin-top:8px"><button class="chip' + (st.onlyStar ? ' on' : '') + '" data-act="onlyStar" aria-pressed="' + !!st.onlyStar + '">⭐ Bare Usikker-lista (' + nStar + ')</button></div>' : '') +
 
       '<div class="card" style="margin-top:14px">' +
       '<div class="setting"><span>Spørsmål per økt</span>' + select('size', [10, 15, 20, 30], st.size) + '</div>' +
       '<div class="setting"><span>Nye planter per økt</span>' + select('newPer', [3, 5, 8, 12, 20], st.newPer) + '</div>' +
-      '<label class="check"><input type="checkbox" data-set="includeUnsure"' + (st.includeUnsure ? ' checked' : '') + '> Ta med planter merket «usikker»</label>' +
+      '<label class="check"><input type="checkbox" data-set="includeUnsure"' + (st.includeUnsure ? ' checked' : '') + '> Ta med planter der navnet bør sjekkes</label>' +
       (canSpeak ? '<label class="check"><input type="checkbox" data-set="autoSpeak"' + (st.autoSpeak ? ' checked' : '') + '> 🔊 Les opp spørsmålet automatisk</label>' : '') +
       (nSchool ? '<label class="check"><input type="checkbox" data-set="ownPhotos"' + (st.ownPhotos ? ' checked' : '') + '> 📷 Vis egne bilder i testen</label>' : '') +
       '</div>' +
 
       '<button class="btn primary start" data-act="startTest">▶ Start test' +
-      '<small>' + esc(MODE_NAMES[st.mode] || 'Flervalg') + ' · ' + esc(DIR_NAMES[st.dir]) + ' · ' + st.size + ' spørsmål' + (schoolOn ? ' · skoleplanter' : '') + '</small></button>' +
+      '<small>' + esc(MODE_NAMES[st.mode] || 'Flervalg') + ' · ' + esc(DIR_NAMES[st.dir]) + ' · ' + st.size + ' spørsmål' + (schoolOn ? ' · skoleplanter' : '') + (starOn ? ' · ⭐ Usikker' : '') + '</small></button>' +
 
       '<a class="card sonecard" href="#/sone">' + (st.sone
         ? '<span>📍 Min sone: <b>H' + st.sone + '</b></span><span class="muted small">Se planter som passer →</span>'
@@ -627,6 +647,7 @@
 
       '<div class="links">' +
       '<a class="btn ghost" href="#/liste">📋 Plantelisten</a>' +
+      '<a class="btn ghost" href="#/gjennomgang">🌱 Gjennomgang</a>' +
       '<a class="btn ghost" href="#/stat">📊 Statistikk</a>' +
       '<a class="btn ghost" href="#/data">💾 Sikkerhetskopi</a>' +
       '<a class="btn ghost" href="#/bilder">📷 Om bildene</a>' +
@@ -783,7 +804,7 @@
   // ---------- Plantelisten med søk og filter ----------
   var MONTHS = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
   var MONTHS_SHORT = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
-  var listFilter = { q: '', type: [], farge: [], lys: [], mnd: 0, maksHoyde: 0, herdighet: 0, open: false, skole: false, sjekk: false };
+  var listFilter = { q: '', type: [], farge: [], lys: [], mnd: 0, maksHoyde: 0, herdighet: 0, open: false, skole: false, sjekk: false, star: false };
 
   function filterActive() {
     var f = listFilter;
@@ -805,6 +826,7 @@
     }
     if (f.skole && !hasOwn(p)) return false;
     if (f.sjekk && !sjekkOf(p)) return false;
+    if (f.star && !isStar(p)) return false;
     if (!filterActive()) return true;
     var i = infoOf(p);
     if (!i) return false;
@@ -860,7 +882,7 @@
         items.map(function (p) {
           var b = '';
           if (p.aktiv === false) b = '<span class="badge av">ikke med</span>';
-          else if (p.status === 'sjekk') b = '<span class="badge sjekk">usikker</span>';
+          else if (p.status === 'sjekk') b = '<span class="badge sjekk">sjekk navn</span>';
           else if (box(p.id) >= LEARNED_BOX) b = '<span class="badge lv">lært</span>';
           var i = infoOf(p);
           var extra = i && i.hoyde_cm ? '<div class="small muted">' + esc(infoSummary(i)) + '</div>' : '';
@@ -869,7 +891,7 @@
             '<div class="latin">' + esc(p.latin) + '</div><div><b>' + esc(p.norsk) + '</b>' + (i ? ' <span class="infodot" title="Har planteinfo">ⓘ</span>' : '') +
             (hasOwn(p) ? ' <span title="Finnes på skolen">📷</span>' : '') +
             (sjekkOf(p) ? ' <span class="sjekkdot" title="Spør på skolen">❓</span>' : '') + '</div>' + extra + '</div>' + b + '</a>' +
-            delBtn(pic, 'rowbtn') + addBtn(p, 'rowbtn') + '</li>';
+            delBtn(pic, 'rowbtn') + addBtn(p, 'rowbtn') + starBtn(p, 'rowbtn') + '</li>';
         }).join('') + '</ul></div>';
     });
     return html;
@@ -881,20 +903,86 @@
     if (i.blomstring_mnd) parts.push(monthRange(i.blomstring_mnd, true));
     return parts.join(' · ');
   }
-  function renderList() {
-    app.innerHTML = '<div class="topbar"><a class="btn ghost" href="#/">← Tilbake</a><h1 style="flex:1;margin:0;font-size:1.3rem">Plantelisten</h1></div>' +
-      '<p class="small muted">Trykk på en plante for å se planteinfo. Der kan du også rette navn.</p>' +
+  // Innholdet under filtrene: plantelisten eller gjennomgangen (samme filter brukes på begge).
+  var listBody = listItemsHtml;
+  function filterPage(title, intro, extraBtn, body) {
+    listBody = body;
+    app.innerHTML = '<div class="topbar"><a class="btn ghost" href="#/">← Tilbake</a><h1 style="flex:1;margin:0;font-size:1.3rem">' + title + '</h1></div>' +
+      '<p class="small muted">' + intro + '</p>' +
       '<div class="sticky"><div class="row"><input type="search" id="search" placeholder="Søk latin eller norsk …" value="' + esc(listFilter.q) + '">' +
-      '<a class="btn primary" href="#/liste/ny" style="flex:0 0 auto;width:auto">＋ Ny</a></div></div>' +
-      '<div id="filterWrap">' + schoolChip() + filterPanel() + '</div><div id="listWrap">' + listItemsHtml() + '</div>';
+      extraBtn + '</div></div>' +
+      '<div id="filterWrap">' + schoolChip() + filterPanel() + '</div><div id="listWrap">' + listBody() + '</div>';
     var search = document.getElementById('search');
     search.addEventListener('input', function () {
       listFilter.q = search.value;
-      document.getElementById('listWrap').innerHTML = listItemsHtml();
+      document.getElementById('listWrap').innerHTML = listBody();
     });
   }
+  function renderList() {
+    filterPage('Plantelisten', 'Trykk på en plante for å se planteinfo. Der kan du også rette navn.',
+      '<a class="btn primary" href="#/liste/ny" style="flex:0 0 auto;width:auto">＋ Ny</a>', listItemsHtml);
+  }
+
+  // ---------- Gjennomgang ----------
+  var reviewIdx = 0, reviewKey = '', reviewDir = '', reviewShown = 0, reviewKeep = false;
+  function reviewReveal() {
+    if (reviewShown >= 2) return;
+    reviewShown++;
+    var p = reviewList()[reviewIdx];
+    document.getElementById('listWrap').innerHTML = listBody();
+    if (p && canSpeak && state.settings.autoSpeak) speak(reviewShown === 1 ? p.norsk : p.latin);
+  }
+  function reviewList() {
+    var order = allGroups();
+    return plants().filter(matchesFilter).sort(function (a, b) {
+      return (order.indexOf(a.gruppe) - order.indexOf(b.gruppe)) || a.latin.localeCompare(b.latin, 'nb');
+    });
+  }
+  function reviewHtml() {
+    var list = reviewList();
+    var key = list.map(function (p) { return p.id; }).join(',');
+    if (key !== reviewKey) {
+      // Nytt filter: start på første plante. Tatt ut av Usikker-lista: bli stående og vis neste plante.
+      if (!reviewKeep) reviewIdx = 0;
+      reviewKey = key; reviewShown = 0;
+    }
+    reviewKeep = false;
+    var head = '<p class="small muted" style="margin:10px 2px 0">' + list.length + ' av ' + plants().length + ' planter er valgt til gjennomgangen.</p>';
+    if (!list.length) return head + '<div class="card muted">' + (listFilter.star && !starCount()
+      ? 'Usikker-lista er tom. Trykk ☆ på et bilde for å legge en plante i lista.' : 'Ingen planter passer med filteret.') + '</div>';
+    reviewIdx = Math.max(0, Math.min(reviewIdx, list.length - 1));
+    var p = list[reviewIdx], pic = shownPic(p, true), n = list.length;
+    var html = head + '<div class="card review">' +
+      '<div class="pic' + (n > 1 ? ' swipe' : '') + '" data-swipe="__review" data-n="' + n + '">' +
+      picImg(pic, p.norsk, 'revimg' + (reviewDir ? ' slide-' + reviewDir : '')) + addBtn(p) + delBtn(pic) + starBtn(p) +
+      '<span class="piccount">' + (reviewIdx + 1) + ' / ' + n + '</span></div>' +
+      // Trinn 0: bare bildet. Trykk på bildet: norsk navn. Trykk på det norske navnet: latin.
+      (reviewShown < 1 ? '<button type="button" class="revhint" data-act="revShow">👆 Trykk på bildet for å se navnet</button>' :
+        '<div class="nameline"><button type="button" class="revname norsk" data-act="revShow">' + esc(p.norsk) + '</button>' + sayBtn(p.norsk, 'small') + '</div>' +
+        (reviewShown < 2 ? '<button type="button" class="revhint" data-act="revShow">👆 Trykk på navnet for å se det latinske navnet</button>' :
+          '<div class="nameline"><span class="latin" style="font-size:1.2rem">' + esc(p.latin) + '</span>' + sayBtn(p.latin, 'small') + '</div>')) +
+      '<div class="row" style="margin-top:10px">' +
+      '<button class="btn" data-act="rev" data-d="-1"' + (n < 2 ? ' disabled' : '') + '>← Forrige</button>' +
+      '<a class="btn ghost" href="#/plante/' + encodeURIComponent(p.id) + '">ⓘ Info</a>' +
+      '<button class="btn" data-act="rev" data-d="1"' + (n < 2 ? ' disabled' : '') + '>Neste →</button></div></div>';
+    reviewDir = '';
+    return html;
+  }
+  function reviewStep(d) {
+    var n = reviewList().length;
+    if (n < 2) return;
+    reviewIdx = (reviewIdx + d + n) % n;
+    reviewDir = d > 0 ? 'left' : 'right';
+    reviewShown = 0;
+    document.getElementById('listWrap').innerHTML = listBody();
+  }
+  function renderReview() {
+    filterPage('Gjennomgang', 'Velg hvilke planter du vil gå gjennom med filtrene under.', '', reviewHtml);
+  }
   function schoolChip() {
-    var n = schoolCount(), ns = plants().filter(sjekkOf).length, html = '';
+    var n = schoolCount(), ns = plants().filter(sjekkOf).length, nst = starCount(), html = '';
+    // ⭐ Usikker står alltid først, også når lista er tom.
+    html +='<button class="chip' + (listFilter.star ? ' on' : '') + '" data-act="lfStar" aria-pressed="' + listFilter.star + '">⭐ Usikker (' + nst + ')</button>';
     if (n || listFilter.skole) html += '<button class="chip' + (listFilter.skole ? ' on' : '') + '" data-act="lfSchool" aria-pressed="' + listFilter.skole + '">📷 Finnes på skolen (' + n + ')</button>';
     if (ns || listFilter.sjekk) html += '<button class="chip' + (listFilter.sjekk ? ' on' : '') + '" data-act="lfSjekk" aria-pressed="' + listFilter.sjekk + '">❓ Spør på skolen (' + ns + ')</button>';
     return html ? '<div class="chips" style="margin-top:8px">' + html + '</div>' : '';
@@ -909,7 +997,7 @@
   }
   function refreshList() {
     document.getElementById('filterWrap').innerHTML = schoolChip() + filterPanel();
-    document.getElementById('listWrap').innerHTML = listItemsHtml();
+    document.getElementById('listWrap').innerHTML = listBody();
   }
 
   // ---------- Planteside ----------
@@ -1014,7 +1102,7 @@
       '<label class="field"><span>Sorter (skill med komma)</span><textarea name="sorter">' + esc((p.sorter || []).join(', ')) + '</textarea></label>' +
       '<label class="field"><span>Merknad</span><textarea name="merknad" style="min-height:60px">' + esc(p.merknad) + '</textarea></label>' +
       '<label class="check"><input type="checkbox" name="aktiv"' + (p.aktiv !== false ? ' checked' : '') + '> Ta med i øving</label>' +
-      '<label class="check"><input type="checkbox" name="sjekk"' + (p.status === 'sjekk' ? ' checked' : '') + '> Merket som usikker (bør sjekkes)</label>' +
+      '<label class="check"><input type="checkbox" name="sjekk"' + (p.status === 'sjekk' ? ' checked' : '') + '> Navnet bør sjekkes</label>' +
       '<div class="row" style="margin-top:12px"><a class="btn" href="#/liste">Avbryt</a><button type="submit" class="btn primary">Lagre</button></div>' +
       '</form>' +
       (isNew ? '' :
@@ -1152,7 +1240,7 @@
   }
 
   function exportText() {
-    return JSON.stringify({ type: 'planteapp', versjon: 1, eksportert: new Date().toISOString(), planter: plants(), fremgang: state.progress, streak: state.streak });
+    return JSON.stringify({ type: 'planteapp', versjon: 1, eksportert: new Date().toISOString(), planter: plants(), fremgang: state.progress, streak: state.streak, ovemer: state.star });
   }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1180,8 +1268,13 @@
       case 'delPhoto': e.preventDefault(); e.stopPropagation(); removePhoto(el.getAttribute('data-id'), +el.getAttribute('data-key')); break;
       case 'pic': plantPicIdx[el.getAttribute('data-id')] = +el.getAttribute('data-i'); refresh(); break;
       case 'school': st.onlySchool = !st.onlySchool; save(); render(); break;
+      case 'onlyStar': st.onlyStar = !st.onlyStar; save(); render(); break;
+      case 'star': e.preventDefault(); e.stopPropagation(); reviewKeep = true; toggleStar(el.getAttribute('data-id')); if (location.hash.indexOf('#/gjennomgang') === 0 || location.hash.indexOf('#/liste') === 0) refreshList(); else refresh(); break;
+      case 'lfStar': listFilter.star = !listFilter.star; refreshList(); break;
       case 'lfSchool': listFilter.skole = !listFilter.skole; refreshList(); break;
       case 'lfSjekk': listFilter.sjekk = !listFilter.sjekk; refreshList(); break;
+      case 'revShow': reviewReveal(); break;
+      case 'rev': reviewStep(+el.getAttribute('data-d')); break;
       case 'back': if (history.length > 1) history.back(); else go('#/liste'); break;
       case 'setZone': state.settings.sone = +el.getAttribute('data-z'); save(); render(); break;
       case 'lfToggle': listFilter.open = !listFilter.open; refreshList(); break;
@@ -1267,8 +1360,11 @@
     var s = swipeStart; swipeStart = null;
     if (!s) return;
     var dx = e.clientX - s.x, dy = e.clientY - s.y;
+    // Et trykk (nesten ingen bevegelse) på gjennomgangsbildet viser neste navn.
+    if (s.el.getAttribute('data-swipe') === '__review' && Math.abs(dx) < 10 && Math.abs(dy) < 10) { reviewReveal(); return; }
     if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     var id = s.el.getAttribute('data-swipe'), n = +s.el.getAttribute('data-n');
+    if (id === '__review') { reviewStep(dx < 0 ? 1 : -1); return; }
     var cur = Math.max(0, Math.min(plantPicIdx[id] || 0, n - 1));
     // Sveip mot venstre = neste bilde. Går rundt i ring.
     showPic(id, dx < 0 ? (cur + 1) % n : (cur - 1 + n) % n, dx < 0 ? 'left' : 'right');
@@ -1348,6 +1444,7 @@
       state.plants = clean;
       if (data.fremgang && typeof data.fremgang === 'object') state.progress = data.fremgang;
       if (data.streak) state.streak = data.streak;
+      if (data.ovemer && typeof data.ovemer === 'object') state.star = data.ovemer;
       save(); toast('Importert'); go('#/');
     });
   }
@@ -1361,6 +1458,7 @@
       case 'ov': if (session && session.queue.length) renderPlay(); else go('#/'); break;
       case 'ferdig': if (session) renderSummary(); else go('#/'); break;
       case 'liste': if (parts[1]) renderEdit(decodeURIComponent(parts[1])); else renderList(); break;
+      case 'gjennomgang': renderReview(); break;
       case 'stat': renderStats(); break;
       case 'data': renderData(); break;
       case 'bilder': renderCredits(); break;
