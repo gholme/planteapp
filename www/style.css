@@ -247,8 +247,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 .sources li { margin: 4px 0; }
 .sources a { color: var(--accent); }
 .infodot { color: var(--accent); font-weight: 700; }
-.review .pic { margin: -4px -4px 10px; }
-.review .revimg { display: block; width: 100%; height: 62vh; min-height: 260px; object-fit: cover; border-radius: 12px; }
+.revtop { margin-bottom: 8px; }
+.review .pic { margin: 0 0 10px; }
+/* Bildet tar det meste av skjermen; resten er plass til navnene. */
+.review .revimg { display: block; width: 100%; height: 70vh; height: calc(100dvh - 210px); min-height: 260px; object-fit: cover; border-radius: 14px; }
+.revnames { min-height: 96px; }
 .review .noimg.revimg { display: grid; place-items: center; font-size: 4rem; background: var(--soft, rgba(127,127,127,.12)); }
 .review .pic { cursor: pointer; }
 .revhint { display: block; width: 100%; min-height: 48px; margin: 4px 0; padding: 10px; border: 2px dashed var(--line, rgba(127,127,127,.35)); border-radius: 12px; background: none; color: inherit; font: inherit; opacity: .8; cursor: pointer; }

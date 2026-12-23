@@ -55,6 +55,8 @@ på siden «Om bildene» i appen). Bytte et bilde:
 
 - Tre øvingsmåter: flervalg (med bilde av hvert alternativ), skriv svaret (tåler små skrivefeil) og flashkort.
 - 🔊 Opplesning av navn (nettleserens talesyntese, norsk stemme hvis telefonen har det). Kan leses opp automatisk.
+  Latinske navn leses med italiensk stemme (nærmest skolelatin) hvis telefonen har en. Valget «Les latin med
+  italiensk stemme» på startsiden slår det av. Uten italiensk stemme brukes den norske.
 - Retning: latin → norsk, norsk → latin eller blandet. Filter på gruppe.
 - Smart repetisjon (Leitner-bokser: 0, 1, 2, 4, 7, 14, 30 dager). Feil svar kommer igjen i samme økt.
 - Når flere arter har samme norske navn (f.eks. «Prydkirsebær»), godtas alle riktige svar.
@@ -66,8 +68,9 @@ på siden «Om bildene» i appen). Bytte et bilde:
   Bildene krympes til maks 1024 px og lagres i IndexedDB på telefonen. De er ikke med i sikkerhetskopien ennå.
 - Planter med egne bilder regnes som «Finnes på skolen»: eget filter i plantelisten og «Bare planter fra skolen»
   på startsiden. «Vis egne bilder i testen» velger egne bilder framfor Wikipedia-bildene.
-- 🌱 Gjennomgang: samme filter som plantelisten, og så én plante om gangen med stort bilde. Trykk på bildet for
-  å se det norske navnet, og trykk på navnet for å se det latinske. Sveip eller Forrige/Neste for å bla.
+- 🌱 Gjennomgang: først en side med samme filter som plantelisten og «Start gjennomgang». Deretter en enkel side
+  med én plante om gangen og bildet over nesten hele skjermen. Trykk på bildet for å se det norske navnet, og trykk
+  på navnet for å se det latinske. Sveip for å bla. «← Filter» går tilbake, og neste start fortsetter der du var.
   ☆/⭐ nede til høyre på bildet legger planten i «Usikker»-lista (planter Erik vil øve mer på). Lista har eget
   filter, et valg på startsiden («Bare Usikker-lista») og er med i sikkerhetskopien. Den gamle merkingen av
   usikre navn i lista heter nå «sjekk navn».

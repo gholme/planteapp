@@ -244,11 +244,27 @@
   }
 
   // ---------- Opplesning ----------
-  var voice = null;
+  var voice = null, voiceIt = null;
   var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   function pickVoice() {
     var vs = window.speechSynthesis.getVoices() || [];
     voice = vs.filter(function (v) { return /^(nb|no|nn)\b/i.test(v.lang); })[0] || null;
+    voiceIt = vs.filter(function (v) { return /^it\b/i.test(v.lang); })[0] || null;
+  }
+  // Er teksten et latinsk plantenavn fra lista? Da leses det med italiensk stemme (nærmest skolelatin).
+  function isLatinName(t) {
+    var n = normalize(t);
+    return plants().some(function (p) { return normalize(p.latin) === n; });
+  }
+  function latinSpeech(t) {
+    return String(t)
+      .replace(/\([^)]*\)/g, ' ')          // «Sorbus (hybrider)»: norske ord i parentes leses ikke
+      .replace(/×/g, ' ')
+      .replace(/\bvar\.\s/g, 'varietas ')
+      .replace(/\bsubsp\.\s/g, 'subspecies ')
+      .replace(/\bf\.\s/g, 'forma ')
+      .replace(/['"‘’«»]/g, '')
+      .replace(/\s+/g, ' ').trim();
   }
   if (canSpeak) {
     pickVoice();
@@ -286,9 +302,12 @@
     if (!canSpeak) { toast('Opplesning støttes ikke på denne enheten'); return; }
     var s = window.speechSynthesis;
     s.cancel();
-    var u = new SpeechSynthesisUtterance(speechText(t));
-    u.lang = voice ? voice.lang : 'nb-NO';
-    if (voice) u.voice = voice;
+    // Uten italiensk stemme på enheten leses latin med norsk stemme (ellers kan den falle til engelsk).
+    var latin = state.settings.latinItalian && isLatinName(t) && (voiceIt || !voice);
+    var u = new SpeechSynthesisUtterance(latin ? latinSpeech(t) : speechText(t));
+    var v = latin ? voiceIt : voice;
+    u.lang = v ? v.lang : (latin ? 'it-IT' : 'nb-NO');
+    if (v) u.voice = v;
     u.rate = 0.85;
     s.speak(u);
   }
@@ -335,7 +354,7 @@
     return {
       plants: null, // null = bruk originallisten
       progress: {},
-      settings: { mode: 'mc', dir: 'mix', groups: [], size: 15, newPer: 8, includeUnsure: true, autoSpeak: true, sone: 0, ownPhotos: true, onlySchool: false, onlyStar: false },
+      settings: { mode: 'mc', dir: 'mix', groups: [], size: 15, newPer: 8, includeUnsure: true, autoSpeak: true, sone: 0, ownPhotos: true, onlySchool: false, onlyStar: false, latinItalian: true },
       streak: { last: null, count: 0 },
       star: {} // ⭐ «Usikker»-lista: plante-id → tidspunkt
     };
@@ -634,7 +653,8 @@
       '<div class="setting"><span>Spørsmål per økt</span>' + select('size', [10, 15, 20, 30], st.size) + '</div>' +
       '<div class="setting"><span>Nye planter per økt</span>' + select('newPer', [3, 5, 8, 12, 20], st.newPer) + '</div>' +
       '<label class="check"><input type="checkbox" data-set="includeUnsure"' + (st.includeUnsure ? ' checked' : '') + '> Ta med planter der navnet bør sjekkes</label>' +
-      (canSpeak ? '<label class="check"><input type="checkbox" data-set="autoSpeak"' + (st.autoSpeak ? ' checked' : '') + '> 🔊 Les opp spørsmålet automatisk</label>' : '') +
+      (canSpeak ? '<label class="check"><input type="checkbox" data-set="autoSpeak"' + (st.autoSpeak ? ' checked' : '') + '> 🔊 Les opp spørsmålet automatisk</label>' +
+        '<label class="check"><input type="checkbox" data-set="latinItalian"' + (st.latinItalian ? ' checked' : '') + '> 🇮🇹 Les latin med italiensk stemme</label>' : '') +
       (nSchool ? '<label class="check"><input type="checkbox" data-set="ownPhotos"' + (st.ownPhotos ? ' checked' : '') + '> 📷 Vis egne bilder i testen</label>' : '') +
       '</div>' +
 
@@ -925,21 +945,11 @@
 
   // ---------- Gjennomgang ----------
   var reviewIdx = 0, reviewKey = '', reviewDir = '', reviewShown = 0, reviewKeep = false;
-  function reviewReveal() {
-    if (reviewShown >= 2) return;
-    reviewShown++;
-    var p = reviewList()[reviewIdx];
-    document.getElementById('listWrap').innerHTML = listBody();
-    if (p && canSpeak && state.settings.autoSpeak) speak(reviewShown === 1 ? p.norsk : p.latin);
-  }
   function reviewList() {
     var order = allGroups();
-    return plants().filter(matchesFilter).sort(function (a, b) {
+    var list = plants().filter(matchesFilter).sort(function (a, b) {
       return (order.indexOf(a.gruppe) - order.indexOf(b.gruppe)) || a.latin.localeCompare(b.latin, 'nb');
     });
-  }
-  function reviewHtml() {
-    var list = reviewList();
     var key = list.map(function (p) { return p.id; }).join(',');
     if (key !== reviewKey) {
       // Nytt filter: start på første plante. Tatt ut av Usikker-lista: bli stående og vis neste plante.
@@ -947,26 +957,60 @@
       reviewKey = key; reviewShown = 0;
     }
     reviewKeep = false;
-    var head = '<p class="small muted" style="margin:10px 2px 0">' + list.length + ' av ' + plants().length + ' planter er valgt til gjennomgangen.</p>';
-    if (!list.length) return head + '<div class="card muted">' + (listFilter.star && !starCount()
-      ? 'Usikker-lista er tom. Trykk ☆ på et bilde for å legge en plante i lista.' : 'Ingen planter passer med filteret.') + '</div>';
     reviewIdx = Math.max(0, Math.min(reviewIdx, list.length - 1));
-    var p = list[reviewIdx], pic = shownPic(p, true), n = list.length;
-    var html = head + '<div class="card review">' +
+    return list;
+  }
+  function onReviewView() { return location.hash.indexOf('#/gjennomgang/vis') === 0; }
+  // Tegner gjennomgangen på nytt der den vises (visningssiden eller filtersiden).
+  function redrawReview() {
+    var w = document.getElementById('revWrap');
+    if (w) w.innerHTML = reviewViewHtml(); else if (document.getElementById('listWrap')) refreshList();
+  }
+
+  // Side 1: filtrene og en startknapp.
+  function reviewSetupHtml() {
+    var list = reviewList();
+    var html = '<p class="small muted" style="margin:10px 2px 0">' + list.length + ' av ' + plants().length + ' planter er valgt til gjennomgangen.</p>';
+    if (!list.length) return html + '<div class="card muted">' + (listFilter.star && !starCount()
+      ? 'Usikker-lista er tom. Trykk ☆ på et bilde for å legge en plante i lista.' : 'Ingen planter passer med filteret.') + '</div>';
+    return html + '<a class="btn primary start" href="#/gjennomgang/vis" style="margin-top:12px">▶ Start gjennomgang' +
+      '<small>' + list.length + (list.length === 1 ? ' plante' : ' planter') + (reviewIdx ? ' · fortsett på nr. ' + (reviewIdx + 1) : '') + '</small></a>' +
+      '<div class="card small muted" style="margin-top:12px">Se på bildet og tenk på navnet. Trykk på bildet for å se det norske navnet, ' +
+      'og trykk på navnet for å se det latinske. Sveip for å bla. Trykk ☆ for å legge planten i «Usikker».</div>';
+  }
+  function renderReview() {
+    filterPage('Gjennomgang', 'Velg hvilke planter du vil gå gjennom med filtrene under.', '', reviewSetupHtml);
+  }
+
+  // Side 2: så enkel som mulig – bilde, navn og sveip.
+  function reviewViewHtml() {
+    var list = reviewList(), n = list.length;
+    if (!n) return '<div class="card muted" style="margin-top:12px">Ingen planter igjen her.</div>' +
+      '<a class="btn primary" href="#/gjennomgang" style="margin-top:12px">← Til filtrene</a>';
+    var p = list[reviewIdx], pic = shownPic(p, true);
+    var html = '<div class="review">' +
       '<div class="pic' + (n > 1 ? ' swipe' : '') + '" data-swipe="__review" data-n="' + n + '">' +
-      picImg(pic, p.norsk, 'revimg' + (reviewDir ? ' slide-' + reviewDir : '')) + addBtn(p) + delBtn(pic) + starBtn(p) +
+      picImg(pic, '', 'revimg' + (reviewDir ? ' slide-' + reviewDir : '')) + addBtn(p) + delBtn(pic) + starBtn(p) +
       '<span class="piccount">' + (reviewIdx + 1) + ' / ' + n + '</span></div>' +
       // Trinn 0: bare bildet. Trykk på bildet: norsk navn. Trykk på det norske navnet: latin.
-      (reviewShown < 1 ? '<button type="button" class="revhint" data-act="revShow">👆 Trykk på bildet for å se navnet</button>' :
+      '<div class="revnames">' +
+      (reviewShown < 1 ? '<button type="button" class="revhint" data-act="revShow">👆 Trykk på bildet</button>' :
         '<div class="nameline"><button type="button" class="revname norsk" data-act="revShow">' + esc(p.norsk) + '</button>' + sayBtn(p.norsk, 'small') + '</div>' +
-        (reviewShown < 2 ? '<button type="button" class="revhint" data-act="revShow">👆 Trykk på navnet for å se det latinske navnet</button>' :
+        (reviewShown < 2 ? '' :
           '<div class="nameline"><span class="latin" style="font-size:1.2rem">' + esc(p.latin) + '</span>' + sayBtn(p.latin, 'small') + '</div>')) +
-      '<div class="row" style="margin-top:10px">' +
-      '<button class="btn" data-act="rev" data-d="-1"' + (n < 2 ? ' disabled' : '') + '>← Forrige</button>' +
-      '<a class="btn ghost" href="#/plante/' + encodeURIComponent(p.id) + '">ⓘ Info</a>' +
-      '<button class="btn" data-act="rev" data-d="1"' + (n < 2 ? ' disabled' : '') + '>Neste →</button></div></div>';
+      '</div></div>';
     reviewDir = '';
     return html;
+  }
+  function renderReviewView() {
+    app.innerHTML = '<div class="topbar revtop"><a class="btn ghost" href="#/gjennomgang">← Filter</a></div><div id="revWrap">' + reviewViewHtml() + '</div>';
+  }
+  function reviewReveal() {
+    if (reviewShown >= 2) return;
+    var p = reviewList()[reviewIdx];
+    reviewShown++;
+    redrawReview();
+    if (p && canSpeak && state.settings.autoSpeak) speak(reviewShown === 1 ? p.norsk : p.latin);
   }
   function reviewStep(d) {
     var n = reviewList().length;
@@ -974,10 +1018,7 @@
     reviewIdx = (reviewIdx + d + n) % n;
     reviewDir = d > 0 ? 'left' : 'right';
     reviewShown = 0;
-    document.getElementById('listWrap').innerHTML = listBody();
-  }
-  function renderReview() {
-    filterPage('Gjennomgang', 'Velg hvilke planter du vil gå gjennom med filtrene under.', '', reviewHtml);
+    redrawReview();
   }
   function schoolChip() {
     var n = schoolCount(), ns = plants().filter(sjekkOf).length, nst = starCount(), html = '';
@@ -1269,7 +1310,8 @@
       case 'pic': plantPicIdx[el.getAttribute('data-id')] = +el.getAttribute('data-i'); refresh(); break;
       case 'school': st.onlySchool = !st.onlySchool; save(); render(); break;
       case 'onlyStar': st.onlyStar = !st.onlyStar; save(); render(); break;
-      case 'star': e.preventDefault(); e.stopPropagation(); reviewKeep = true; toggleStar(el.getAttribute('data-id')); if (location.hash.indexOf('#/gjennomgang') === 0 || location.hash.indexOf('#/liste') === 0) refreshList(); else refresh(); break;
+      case 'star': e.preventDefault(); e.stopPropagation(); reviewKeep = true; toggleStar(el.getAttribute('data-id'));
+        if (onReviewView()) redrawReview(); else if (document.getElementById('listWrap')) refreshList(); else refresh(); break;
       case 'lfStar': listFilter.star = !listFilter.star; refreshList(); break;
       case 'lfSchool': listFilter.skole = !listFilter.skole; refreshList(); break;
       case 'lfSjekk': listFilter.sjekk = !listFilter.sjekk; refreshList(); break;
@@ -1458,7 +1500,7 @@
       case 'ov': if (session && session.queue.length) renderPlay(); else go('#/'); break;
       case 'ferdig': if (session) renderSummary(); else go('#/'); break;
       case 'liste': if (parts[1]) renderEdit(decodeURIComponent(parts[1])); else renderList(); break;
-      case 'gjennomgang': renderReview(); break;
+      case 'gjennomgang': if (parts[1] === 'vis') renderReviewView(); else renderReview(); break;
       case 'stat': renderStats(); break;
       case 'data': renderData(); break;
       case 'bilder': renderCredits(); break;
