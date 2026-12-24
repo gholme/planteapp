@@ -1,0 +1,23 @@
+{
+  "Robinia pseudoacacia": { "blad": "blad 4", "blomst": null, "frukt": "frukt 1", "bark": "bark 1", "merknad": "Blomsterbildene viser hele trær på avstand." },
+  "Cercidiphyllum japonicum": { "blad": "blad 1", "blomst": "blomst 3", "frukt": null, "bark": null },
+  "Salix caprea 'Kilmarnock'": { "blad": "blad 5", "blomst": "blomst 1", "frukt": "frukt 1", "bark": "bark 2", "merknad": "Bildene viser vanlig selje, ikke hengeformen. Bladbildene er nesten bare høstblader; blad 5 er det grønneste." },
+  "Dasiphora fruticosa": { "blad": null, "blomst": "blomst 5", "frukt": "frukt 1", "bark": null },
+  "Potentilla tridentata": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Kategorien er hele slekten Potentilla. Bildene viser andre arter (røde og gule blomster, røde bær), ikke tretannmure." },
+  "Ligustrum vulgare": { "blad": "blad 6", "blomst": "blomst 5", "frukt": "frukt 1", "bark": null },
+  "Ribes alpinum": { "blad": "blomst 1", "blomst": "blomst 2", "frukt": "frukt 5", "bark": null, "merknad": "Ingen bladrad; blomst 1 viser bladene tydelig." },
+  "Spiraea betulifolia": { "blad": null, "blomst": null, "frukt": "frukt 1", "bark": null },
+  "Spiraea japonica": { "blad": null, "blomst": "blomst 4", "frukt": null, "bark": null },
+  "Syringa vulgaris": { "blad": "blad 2", "blomst": "blomst 2", "frukt": "frukt 4", "bark": "bark 2", "merknad": "Bark 3-5 har ekorn som hovedmotiv." },
+  "Syringa wolfii": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Kategorien er hele slekten Syringa. Bildene viser andre syriner (hvite blomster, gule høstblader), ikke S. wolfii." },
+  "Syringa (hybrider)": { "blad": null, "blomst": null, "frukt": "frukt 3", "bark": null, "merknad": "Kategorien er hele slekten Syringa. Bladene er gule høstblader, blomstene er andre arter eller i vase. Frukt 3 er vanlig syrin, usikkert om det passer." },
+  "Buddleja davidii": { "blad": "blad 2", "blomst": "blomst 1", "frukt": "frukt 5", "bark": "blad 1", "merknad": "Blad 1 viser mest barken på en grein." },
+  "Hydrangea macrophylla": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Bare bilder av en vissen busk på avstand." },
+  "Hydrangea paniculata": { "blad": "blad 5", "blomst": null, "frukt": null, "bark": null, "merknad": "Blad 1-3 har flikete blader og ser ut som en annen hortensia." },
+  "Abelia mosanensis": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Kategorien er hele slekten Abelia. Sommerfugl er hovedmotiv, og arten er trolig en annen." },
+  "Cornus alba": { "blad": "blomst 4", "blomst": "blomst 2", "frukt": "frukt 4", "bark": "bark 6", "merknad": "Ingen bladrad; blomst 4 viser bladene tydelig." },
+  "Corylus avellana": { "blad": "blad 4", "blomst": "blomst 1", "frukt": "frukt 4", "bark": "bark 2" },
+  "Cotinus coggygria": { "blad": "blad 3", "blomst": "blomst 2", "frukt": "frukt 1", "bark": null },
+  "Forsythia × intermedia": { "blad": "blad 2", "blomst": "blad 1", "frukt": null, "bark": null, "merknad": "Blomsterraden viser hele busker; blad 1 er et nærbilde av blomstene." },
+  "Kolkwitzia amabilis": { "blad": "blad 1", "blomst": "blomst 4", "frukt": "frukt 6", "bark": "bark 3" }
+}

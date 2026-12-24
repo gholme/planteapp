@@ -19,6 +19,14 @@ if (Test-Path $sf) {
   (Get-Content -Raw -Encoding UTF8 $sf | ConvertFrom-Json).PSObject.Properties | Where-Object { $_.Name -notlike '_*' } | ForEach-Object { $sjekkMap[$_.Name] = @($_.Value) }
   foreach ($k in $sjekkMap.Keys) { if (-not ($data | Where-Object { $_.latin -eq $k })) { Write-Warning "sjekkliste.json: fant ikke '$k' i planter.json" } }
 }
+$ekstraMap = @{}
+$ef = Join-Path $root 'data\ekstrabilder\bilder.json'
+if (Test-Path $ef) {
+  (Get-Content -Raw -Encoding UTF8 $ef | ConvertFrom-Json).PSObject.Properties | ForEach-Object {
+    $ekstraMap[$_.Name] = @($_.Value | Where-Object { $_ -and (Test-Path (Join-Path $root ('www\' + $_.fil))) } |
+      ForEach-Object { [ordered]@{ type = $_.type; fil = $_.fil; fotograf = $_.fotograf; lisens = $_.lisens; filside = $_.filside } })
+  }
+}
 $i = 0; $files = New-Object System.Collections.Generic.List[string]
 $list = foreach ($p in $data) {
   $i++
@@ -38,6 +46,7 @@ $list = foreach ($p in $data) {
   }
   if ($infoMap.ContainsKey($p.latin)) { $o.info = $infoMap[$p.latin] }
   if ($sjekkMap.ContainsKey($p.latin)) { $o.sjekk = $sjekkMap[$p.latin] }
+  if ($ekstraMap.ContainsKey($p.latin) -and $ekstraMap[$p.latin].Count) { $o.ekstra = @($ekstraMap[$p.latin]) }
   $o
 }
 $utf8 = New-Object System.Text.UTF8Encoding $false

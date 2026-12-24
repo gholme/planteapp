@@ -1,0 +1,23 @@
+{
+  "Philadelphus coronarius": { "blad": null, "blomst": "blomst 4", "frukt": "frukt 2", "bark": null },
+  "Physocarpus opulifolius": { "blad": null, "blomst": "blomst 3", "frukt": "frukt 6", "bark": null },
+  "Sambucus nigra": { "blad": "blad 2", "blomst": "blomst 3", "frukt": "frukt 5", "bark": "bark 1" },
+  "Viburnum opulus": { "blad": "blad 5", "blomst": "blomst 1", "frukt": "frukt 3", "bark": "bark 5" },
+  "Salix 'Brekkavier'": { "blad": null, "blomst": "blomst 2", "frukt": null, "bark": null, "merknad": "Bildene er fra den generelle Salix-kategorien, ikke sikkert riktig sort. Barkbildene viser hele trær." },
+  "Frangula alnus": { "blad": "blomst 2", "blomst": "blomst 1", "frukt": "frukt 3", "bark": "bark 2", "merknad": "Bladbildet ligger i blomsterraden." },
+  "Malus domestica": { "blad": "blad 6", "blomst": "blomst 6", "frukt": "frukt 2", "bark": "bark 4", "merknad": "Fruktbildet viser små epler på greina, litt på avstand." },
+  "Pyrus communis": { "blad": "blad 1", "blomst": "blomst 1", "frukt": "frukt 2", "bark": null, "merknad": "Fruktbildet er pærer mot hvit bakgrunn, ikke på treet." },
+  "Prunus cerasus": { "blad": "blad 3", "blomst": "blomst 2", "frukt": "frukt 1", "bark": "bark 1" },
+  "Prunus domestica": { "blad": "blad 4", "blomst": null, "frukt": null, "bark": null, "merknad": "Blomsterbildene ser ut til å vise andre Prunus-arter (rosa blomster) eller hele trær." },
+  "Aronia melanocarpa": { "blad": null, "blomst": "blomst 3", "frukt": "frukt 4", "bark": null },
+  "Hippophae rhamnoides": { "blad": "blad 1", "blomst": "blomst 4", "frukt": "frukt 5", "bark": "bark 5" },
+  "Ribes grossularia": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Bildene er fra den generelle Ribes-kategorien og viser rips og andre arter, ikke stikkelsbær. Bladbildene viser sykdom." },
+  "Ribes nigrum": { "blad": null, "blomst": "blomst 3", "frukt": "frukt 3", "bark": null },
+  "Ribes rubrum": { "blad": "blad 4", "blomst": "blomst 2", "frukt": "frukt 3", "bark": null },
+  "Vaccinium corymbosum": { "blad": "blad 5", "blomst": "blomst 5", "frukt": "frukt 4", "bark": null },
+  "Vaccinium vitis-idaea": { "blad": "blad 4", "blomst": "blomst 2", "frukt": "frukt 4", "bark": null },
+  "Rubus fruticosus": { "blad": "blad 2", "blomst": null, "frukt": "frukt 6", "bark": null },
+  "Rubus idaeus": { "blad": null, "blomst": "blomst 4", "frukt": "frukt 1", "bark": null, "merknad": "Fruktbildet er plukkede bringebær, ikke på planten." },
+  "Vitis vinifera": { "blad": "blad 6", "blomst": "blomst 6", "frukt": null, "bark": null },
+  "Rheum rhabarbarum": { "blad": "blad 1", "blomst": null, "frukt": "frukt 5", "bark": null }
+}

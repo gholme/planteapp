@@ -1,0 +1,21 @@
+{
+  "Disanthus cercidifolius": { "blad": "annet 6", "blomst": null, "frukt": null, "bark": "annet 3", "merknad": "Bare høstfargede blader finnes. Barkbildet har et rødt blad foran stammen." },
+  "Corylus avellana 'Contorta'": { "blad": "annet 1", "blomst": null, "frukt": "annet 3", "bark": "annet 4", "merknad": "Raklene vises bare på hel busk på avstand. Bark = vridd kvist." },
+  "Chamaecytisus purpureus": { "blad": null, "blomst": "annet 3", "frukt": null, "bark": null },
+  "Deutzia × hybrida": { "blad": null, "blomst": "annet 1", "frukt": null, "bark": null },
+  "Exochorda × macrantha": { "blad": null, "blomst": "annet 5", "frukt": null, "bark": null },
+  "Prunus × cistena": { "blad": "annet 2", "blomst": "annet 5", "frukt": null, "bark": null },
+  "Prunus pumila var. depressa": { "blad": "annet 2", "blomst": "annet 4", "frukt": null, "bark": null, "merknad": "Bildene gjelder arten Prunus pumila." },
+  "Stephanandra incisa": { "blad": "annet 5", "blomst": "annet 6", "frukt": null, "bark": null },
+  "Symphoricarpos × doorenbosii": { "blad": "annet 1", "blomst": "annet 4", "frukt": "annet 3", "bark": null, "merknad": "Blomsterbildet har en humle i kanten." },
+  "Weigela florida": { "blad": "annet 6", "blomst": "annet 5", "frukt": null, "bark": null },
+  "Salix purpurea 'Nana'": { "blad": "annet 3", "blomst": null, "frukt": null, "bark": "annet 2", "merknad": "Bark = greiner nede i busken." },
+  "Salix lanata": { "blad": "annet 2", "blomst": "annet 4", "frukt": null, "bark": null },
+  "Salix integra 'Hakuro-nishiki'": { "blad": "annet 6", "blomst": null, "frukt": null, "bark": null, "merknad": "Annet 1-3 viser den grønne arten, ikke sorten. Annet 6 er litt uskarpt, men viser de hvitbrokete bladene." },
+  "Salix helvetica": { "blad": "annet 4", "blomst": "annet 2", "frukt": "annet 1", "bark": null, "merknad": "Frukt = rakle med frøull." },
+  "Ribes glandulosum": { "blad": "annet 3", "blomst": null, "frukt": null, "bark": null, "merknad": "Blomster og bær er for små i bildene." },
+  "Ribes × nidigrolaria": { "blad": null, "blomst": "annet 3", "frukt": "annet 4", "bark": null },
+  "Astilbe": { "blad": null, "blomst": "annet 5", "frukt": null, "bark": null },
+  "Coreopsis verticillata": { "blad": null, "blomst": "annet 5", "frukt": null, "bark": null },
+  "Leucanthemum × superbum": { "blad": null, "blomst": "annet 6", "frukt": null, "bark": null, "merknad": "Annet 5 ser ut til å være en annen plante." }
+}

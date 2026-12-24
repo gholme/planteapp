@@ -15,6 +15,11 @@ og uten byggesteg. Den virker offline og lagrer alt lokalt på enheten (localSto
 | `tools/server.ps1` | Liten lokal webserver for testing på PC. |
 | `tools/lag-ikoner.ps1` | Lager app-ikonene i `www/icons/`. |
 | `tools/hent-bilder.ps1` | Henter plantebilder fra Wikipedia/Commons til `www/img/` og lisensinfo til `data/bilder.json`. |
+| `tools/hent-ekstrabilder.ps1` | Ekstra bilder, steg 1: finner kandidater (blad, blomst, frukt, bark) på Commons og lager kontaktark. Tar flere timer for alle planter. |
+| `data/ekstrabilder/UTVALG.md` | Oppdraget som ble gitt til de som valgte bildene fra kontaktarkene (svar i `valg-del*.json`). |
+| `tools/samle-valg.ps1` | Ekstra bilder, steg 2: gjør valgene («blad 3») om til Commons-filer i `data/ekstrabilder/valg.json`. |
+| `tools/last-ekstrabilder.ps1` | Ekstra bilder, steg 3: laster ned valgte bilder til `www/img/ekstra/` med fotograf og lisens (`data/ekstrabilder/bilder.json`). |
+| `tools/lag-ekstraoversikt.ps1` | Lager `data/ekstrabilder/oversikt.html` – alle ekstra bilder per plante, for kontroll. |
 | `data/bilde-overstyring.json` | Velg et annet bilde for en plante (artikkel eller `File:`-navn på Commons). |
 | `tools/kontaktark.ps1` | Lager oversiktsark over alle bildene for kontroll. |
 | `tools/komprimer-bilder.ps1` | Krymper bildene (480 px, JPEG 78) – kjør etter nye bilder. |
@@ -74,6 +79,9 @@ på siden «Om bildene» i appen). Bytte et bilde:
   ☆/⭐ nede til høyre på bildet legger planten i «Usikker»-lista (planter Erik vil øve mer på). Lista har eget
   filter, et valg på startsiden («Bare Usikker-lista») og er med i sikkerhetskopien. Den gamle merkingen av
   usikre navn i lista heter nå «sjekk navn».
+  Nederst på bildet ligger små bilder av blad, blomst, frukt og bark (der vi har dem). Trykk på et lite bilde for å
+  gjøre det stort. Fjerne et dårlig ekstra bilde: slett bildet i `www/img/ekstra/` og kjør
+  `lag-datafil.ps1` (bilder som mangler, tas ikke med).
 - ❓ Spør på skolen: planter der kildene er usikre eller ikke stemmer med lista, har en boks med spørsmål på
   plantesiden og et eget filter i plantelisten. Svarene kan skrives i Merknad, eller i arket «Spør på skolen»
   i `Kontrolliste_planteinfo.xlsx`.

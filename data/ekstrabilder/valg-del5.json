@@ -1,0 +1,22 @@
+{
+  "Salix euxina 'Bullata'": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Bare hele trær på avstand, mest i høstfarger." },
+  "Tilia × europaea": { "blad": "annet 4", "blomst": "annet 2", "frukt": null, "bark": "annet 3", "merknad": "Bladbildet er et utsnitt av ett blad." },
+  "Sorbus koehneana": { "blad": "annet 1", "blomst": "annet 3", "frukt": "annet 4", "bark": null, "merknad": "Bladbildet har også blomster." },
+  "Prunus maackii": { "blad": "annet 2", "blomst": "annet 6", "frukt": null, "bark": null },
+  "Prunus incisa": { "blad": null, "blomst": "annet 2", "frukt": null, "bark": null },
+  "Prunus nipponica var. kurilensis": { "blad": "annet 2", "blomst": "annet 6", "frukt": null, "bark": null, "merknad": "Bladbildet viser også umodne bær." },
+  "Prunus cerasifera 'Nigra'": { "blad": "annet 5", "blomst": "annet 3", "frukt": null, "bark": "annet 6" },
+  "Cotoneaster × suecicus": { "blad": "annet 2", "blomst": null, "frukt": "annet 6", "bark": null },
+  "Cotoneaster nanshan": { "blad": "annet 1", "blomst": "annet 2", "frukt": null, "bark": null, "merknad": "Alle bildene har blomster; annet 1 viser bladene best." },
+  "Ligustrum ovalifolium": { "blad": "annet 4", "blomst": "annet 5", "frukt": null, "bark": "annet 3", "merknad": "Barkbildet viser en gammel, vridd stamme med mose rundt." },
+  "Spiraea × cinerea": { "blad": "annet 3", "blomst": "annet 1", "frukt": null, "bark": null },
+  "Spiraea × vanhouttei": { "blad": null, "blomst": "annet 3", "frukt": null, "bark": null, "merknad": "Annet 2 og 6 viser en fontene, ikke planten." },
+  "Spiraea nipponica": { "blad": "annet 2", "blomst": "annet 6", "frukt": null, "bark": null, "merknad": "Bladene har litt begynnende høstfarge." },
+  "Spiraea chamaedryfolia": { "blad": "annet 1", "blomst": "annet 4", "frukt": null, "bark": null },
+  "Spiraea × billardii": { "blad": null, "blomst": "annet 4", "frukt": null, "bark": null, "merknad": "Blomsterbildet viser også bladene. Annet 3 er bare en bladkant." },
+  "Syringa josikaea": { "blad": "annet 6", "blomst": "annet 3", "frukt": null, "bark": null },
+  "Syringa meyeri": { "blad": null, "blomst": "annet 2", "frukt": null, "bark": null },
+  "Syringa × henryi": { "blad": "annet 2", "blomst": "annet 3", "frukt": null, "bark": null, "merknad": "Bladbildet har blomsterknopper i midten." },
+  "Syringa komarowii subsp. reflexa": { "blad": "annet 5", "blomst": "annet 2", "frukt": null, "bark": null },
+  "Hydrangea arborescens": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Mest visne høstbilder; annet 3 ser ut som en annen hortensia." }
+}

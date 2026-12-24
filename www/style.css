@@ -252,6 +252,17 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 /* Bildet tar det meste av skjermen; resten er plass til navnene. */
 .review .revimg { display: block; width: 100%; height: 70vh; height: calc(100dvh - 210px); min-height: 260px; object-fit: cover; border-radius: 14px; }
 .revnames { min-height: 96px; }
+.review .piccount { top: 10px; bottom: auto; left: 10px; transform: none; }
+/* Stripe med alle bildene nederst oppå hovedbildet. */
+.revstrip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 8px; overflow-x: auto;
+  background: rgba(0, 0, 0, .45); border-radius: 0 0 14px 14px; scrollbar-width: none; }
+.revstrip button { position: relative; flex: 0 0 auto; width: 56px; height: 56px; padding: 0; border: 2px solid transparent;
+  border-radius: 9px; overflow: hidden; background: #222; cursor: pointer; }
+.revstrip button.on { border-color: #fff; }
+.revstrip img, .revstrip .noimg { width: 100%; height: 100%; object-fit: cover; display: block; font-size: 1.4rem; }
+.revstrip span { position: absolute; left: 0; right: 0; bottom: 0; font-size: .66rem; line-height: 1.5; color: #fff;
+  background: rgba(0, 0, 0, .55); text-align: center; }
+.review .hasstrip .picbtn.star { bottom: 84px; }
 .review .noimg.revimg { display: grid; place-items: center; font-size: 4rem; background: var(--soft, rgba(127,127,127,.12)); }
 .review .pic { cursor: pointer; }
 .revhint { display: block; width: 100%; min-height: 48px; margin: 4px 0; padding: 10px; border: 2px dashed var(--line, rgba(127,127,127,.35)); border-radius: 12px; background: none; color: inherit; font: inherit; opacity: .8; cursor: pointer; }

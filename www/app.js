@@ -114,10 +114,20 @@
     if (own.length && (preferOwn || !b)) return { own: own[0] };
     return b ? { orig: b } : null;
   }
+  // Ekstra bilder (blad, blomst, frukt, bark) fra data/ekstrabilder.json. Hentes alltid fra originallista.
+  var PIC_TYPES = { blad: 'Blad', blomst: 'Blomst', frukt: 'Frukt', bark: 'Bark' };
+  function extrasOf(p) {
+    var o = ORIG_BY_ID[p.id];
+    if (!(o && normalize(o.latin) === normalize(p.latin))) o = ORIG_BY_LATIN[normalize(p.latin)];
+    return o && o.ekstra ? o.ekstra : [];
+  }
   function allPics(p) {
     var b = imageOf(p);
-    return ownPhotos(p).map(function (r) { return { own: r }; }).concat(b ? [{ orig: b }] : []);
+    return ownPhotos(p).map(function (r) { return { own: r }; })
+      .concat(b ? [{ orig: b }] : [])
+      .concat(extrasOf(p).map(function (e) { return { orig: e, type: e.type }; }));
   }
+  function picLabel(pic) { return pic.own ? 'Eget' : (pic.type ? PIC_TYPES[pic.type] || '' : ''); }
   function picImg(pic, alt, cls) {
     if (!pic) return '<div class="noimg ' + (cls || '') + '" aria-hidden="true">🌿</div>';
     var src = pic.own ? pic.own.url : pic.orig.fil;
@@ -131,7 +141,7 @@
     if (!pic) return '';
     if (pic.own) return '<div class="credit">📷 Eget bilde · ' + esc(dateTxt(pic.own.created)) + '</div>';
     var b = pic.orig;
-    return '<div class="credit">Foto: ' + esc(b.fotograf) + (b.lisens ? ' · ' + esc(b.lisens) : '') + '</div>';
+    return '<div class="credit">' + (pic.type ? esc(picLabel(pic)) + ' · ' : '') + 'Foto: ' + esc(b.fotograf) + (b.lisens ? ' · ' + esc(b.lisens) : '') + '</div>';
   }
   function addBtn(p, cls) {
     if (!canPhoto || !p || !p.id) return '';
@@ -944,7 +954,7 @@
   }
 
   // ---------- Gjennomgang ----------
-  var reviewIdx = 0, reviewKey = '', reviewDir = '', reviewShown = 0, reviewKeep = false;
+  var reviewIdx = 0, reviewKey = '', reviewDir = '', reviewShown = 0, reviewKeep = false, reviewPic = 0;
   function reviewList() {
     var order = allGroups();
     var list = plants().filter(matchesFilter).sort(function (a, b) {
@@ -954,7 +964,7 @@
     if (key !== reviewKey) {
       // Nytt filter: start på første plante. Tatt ut av Usikker-lista: bli stående og vis neste plante.
       if (!reviewKeep) reviewIdx = 0;
-      reviewKey = key; reviewShown = 0;
+      reviewKey = key; reviewShown = 0; reviewPic = 0;
     }
     reviewKeep = false;
     reviewIdx = Math.max(0, Math.min(reviewIdx, list.length - 1));
@@ -987,11 +997,19 @@
     var list = reviewList(), n = list.length;
     if (!n) return '<div class="card muted" style="margin-top:12px">Ingen planter igjen her.</div>' +
       '<a class="btn primary" href="#/gjennomgang" style="margin-top:12px">← Til filtrene</a>';
-    var p = list[reviewIdx], pic = shownPic(p, true);
+    var p = list[reviewIdx], pics = allPics(p);
+    reviewPic = Math.max(0, Math.min(reviewPic, pics.length - 1));
+    var pic = pics[reviewPic] || null;
+    // Stripe med alle bildene nederst på hovedbildet: trykk på et lite bilde for å gjøre det stort.
+    var strip = pics.length > 1 ? '<div class="revstrip">' + pics.map(function (x, k) {
+      var lab = picLabel(x);
+      return '<button type="button" class="' + (k === reviewPic ? 'on' : '') + '" data-act="revPic" data-i="' + k + '" aria-label="Vis bilde ' + (k + 1) + (lab ? ', ' + esc(lab) : '') + '">' +
+        picImg(x, '', '') + (lab ? '<span>' + esc(lab) + '</span>' : '') + '</button>';
+    }).join('') + '</div>' : '';
     var html = '<div class="review">' +
-      '<div class="pic' + (n > 1 ? ' swipe' : '') + '" data-swipe="__review" data-n="' + n + '">' +
+      '<div class="pic' + (n > 1 ? ' swipe' : '') + (strip ? ' hasstrip' : '') + '" data-swipe="__review" data-n="' + n + '">' +
       picImg(pic, '', 'revimg' + (reviewDir ? ' slide-' + reviewDir : '')) + addBtn(p) + delBtn(pic) + starBtn(p) +
-      '<span class="piccount">' + (reviewIdx + 1) + ' / ' + n + '</span></div>' +
+      '<span class="piccount">' + (reviewIdx + 1) + ' / ' + n + '</span>' + strip + '</div>' +
       // Trinn 0: bare bildet. Trykk på bildet: norsk navn. Trykk på det norske navnet: latin.
       '<div class="revnames">' +
       (reviewShown < 1 ? '<button type="button" class="revhint" data-act="revShow">👆 Trykk på bildet</button>' :
@@ -1017,7 +1035,7 @@
     if (n < 2) return;
     reviewIdx = (reviewIdx + d + n) % n;
     reviewDir = d > 0 ? 'left' : 'right';
-    reviewShown = 0;
+    reviewShown = 0; reviewPic = 0;
     redrawReview();
   }
   function schoolChip() {
@@ -1276,7 +1294,10 @@
         var b = imageOf(p);
         return '<li><a href="' + esc(b.filside) + '" target="_blank" rel="noopener">' + imgHtml(p, 'mini') +
           '<div class="names"><div class="latin">' + esc(p.latin) + '</div><div class="small muted">' + esc(b.fotograf) +
-          (b.lisens ? ' · ' + esc(b.lisens) : '') + '</div></div></a></li>';
+          (b.lisens ? ' · ' + esc(b.lisens) : '') + '</div>' +
+          extrasOf(p).map(function (e) {
+            return '<div class="small muted">' + esc(PIC_TYPES[e.type] || e.type) + ': ' + esc(e.fotograf) + (e.lisens ? ' · ' + esc(e.lisens) : '') + '</div>';
+          }).join('') + '</div></a></li>';
       }).join('') + '</ul></div>';
   }
 
@@ -1316,6 +1337,7 @@
       case 'lfSchool': listFilter.skole = !listFilter.skole; refreshList(); break;
       case 'lfSjekk': listFilter.sjekk = !listFilter.sjekk; refreshList(); break;
       case 'revShow': reviewReveal(); break;
+      case 'revPic': e.stopPropagation(); reviewPic = +el.getAttribute('data-i'); redrawReview(); break;
       case 'rev': reviewStep(+el.getAttribute('data-d')); break;
       case 'back': if (history.length > 1) history.back(); else go('#/liste'); break;
       case 'setZone': state.settings.sone = +el.getAttribute('data-z'); save(); render(); break;

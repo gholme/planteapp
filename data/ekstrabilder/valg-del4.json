@@ -1,0 +1,21 @@
+{
+  "Asparagus officinalis": { "blad": null, "blomst": "blomst 2", "frukt": "frukt 6", "bark": null },
+  "Allium": { "blad": null, "blomst": "blomst 2", "frukt": "frukt 2", "bark": null, "merknad": "Bladbildene viser høstet løk i en hånd, ikke levende plante. Blomsten er hvit, med en bie på." },
+  "Brunnera macrophylla": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Bare laboratoriebilder av frukt med målestokk." },
+  "Dicentra spectabilis": { "blad": null, "blomst": "blomst 6", "frukt": null, "bark": null, "merknad": "Kategorien gjelder hele slekten. Fruktbildene er usikker art eller løse frø." },
+  "Echinacea purpurea": { "blad": null, "blomst": "blomst 4", "frukt": "frukt 4", "bark": null, "merknad": "De andre fruktbildene har fugl som hovedmotiv." },
+  "Geranium sanguineum": { "blad": null, "blomst": "blomst 3", "frukt": "frukt 4", "bark": null },
+  "Geranium": { "blad": "blad 5", "blomst": null, "frukt": "frukt 4", "bark": null, "merknad": "Alle blomsterbildene viser pelargonia, ikke storkenebb." },
+  "Geum": { "blad": null, "blomst": "blomst 3", "frukt": "frukt 3", "bark": null },
+  "Paeonia lactiflora": { "blad": null, "blomst": null, "frukt": "frukt 1", "bark": null },
+  "Phlox paniculata": { "blad": null, "blomst": "blomst 2", "frukt": null, "bark": null },
+  "Hemerocallis": { "blad": null, "blomst": "blomst 4", "frukt": "frukt 3", "bark": null },
+  "Hosta": { "blad": "blad 3", "blomst": "blomst 6", "frukt": "frukt 2", "bark": null },
+  "Salvia nemorosa": { "blad": null, "blomst": "blomst 1", "frukt": null, "bark": null, "merknad": "Fruktbildene er løse frø på rutepapir." },
+  "Sedum": { "blad": null, "blomst": "blomst 5", "frukt": "frukt 4", "bark": null, "merknad": "Kategorien gjelder hele slekten, bildene viser lave bergknapp-arter." },
+  "Lavandula angustifolia": { "blad": null, "blomst": "blomst 1", "frukt": "frukt 1", "bark": null },
+  "Parthenocissus vitacea": { "blad": null, "blomst": "blomst 5", "frukt": "frukt 3", "bark": null, "merknad": "Kategorien gjelder hele slekten, arten er usikker." },
+  "Actinidia kolomikta": { "blad": null, "blomst": null, "frukt": "frukt 2", "bark": null },
+  "Rosa": { "blad": null, "blomst": "blomst 6", "frukt": "frukt 1", "bark": "bark 2", "merknad": "Bladbildene viser hele busker eller røde/mørke blader." },
+  "Rosa 'Hurdal'": { "blad": null, "blomst": null, "frukt": null, "bark": null, "merknad": "Bildene er fra hele roseslekten (enkle villroser), ikke Hurdalsrose som har fylte rosa blomster." }
+}

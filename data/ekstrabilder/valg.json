@@ -1,0 +1,579 @@
+{
+    "Fagus sylvatica":  {
+                            "blad":  "File:20250630 beech hedge Panewniki Katowice Fagus sylvatica leaves.jpg",
+                            "blomst":  "File:Atlas roslin pl Buk zwyczajny 11260 6990.jpg",
+                            "frukt":  "File:20180708Fagus sylvatica5.jpg",
+                            "bark":  "File:Bokstam i Plantis 0974.jpg"
+                        },
+    "Fagus sylvatica f. purpurea":  {
+                                        "blad":  "File:2023-06-19 11 54 41 Beechnuts developing on a Copper European Beech along Forest Lane in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                                        "blomst":  "File:2023-04-19 15 31 55 Leaves and flowers expanding in spring on a Copper European Beech along Forest Lane in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                                        "frukt":  "File:2023-06-19 11 53 57 Beechnut developing on a Copper European Beech along Forest Lane in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                                        "bark":  "File:Bokstam i Plantis 0974.jpg",
+                                        "merknad":  "Bladraden viser grønn bøk og rosa \u0027Tricolor\u0027. Bladbildet er hentet fra fruktraden (mørkrøde blader)."
+                                    },
+    "Carpinus betulus":  {
+                             "blad":  "File:20160929Carpinus betulus3.jpg",
+                             "frukt":  "File:20160831Carpinus betulus3.jpg",
+                             "bark":  "File:Carpinus betulus (11).JPG",
+                             "merknad":  "Blomsterbildene viser hele trær."
+                         },
+    "Acer platanoides":  {
+                             "blad":  "File:Acer platanoides Klon zwyczajny 2024-05-01 Wleń 02.jpg",
+                             "frukt":  "File:20160906Acer platanoides1.jpg",
+                             "bark":  "File:Ruhland, Friedhof, Spitzahorn 2, Rinde, Winter, 02.jpg",
+                             "merknad":  "Blomsterbildene viser hele trær."
+                         },
+    "Acer palmatum":  {
+                          "blad":  "File:Érable du Japon.jpg",
+                          "frukt":  "File:Atlas roslin pl Klon palmowy 6773 6197.jpg",
+                          "bark":  "File:Acer palmatum in Eastwoodhill Arboretum (1).jpg",
+                          "merknad":  "Ingen bladrad, bladbildet er hentet fra fruktraden. Blomsterbildene viser hele trær."
+                      },
+    "Larix kaempferi":  {
+                            "blad":  "File:Larix kaempferi cones - panoramio (1).jpg",
+                            "frukt":  "File:Larix kaempferi 08.jpg",
+                            "bark":  "File:2023-11-14 13 35 32 Bark on a Larch tree on the edge of Ann M. Banchoff Park in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                            "merknad":  "Bladraden har bare gule høstnåler. Grønne nåler er hentet fra fruktraden."
+                        },
+    "Sorbus aucuparia":  {
+                             "blomst":  "File:20160519Sorbus aucuparia2.jpg",
+                             "frukt":  "File:20170814Sorbus aucuparia3.jpg",
+                             "bark":  "File:Sorbus aucuparia Lentizellen.jpg",
+                             "merknad":  "Ingen bladrad. De fleste barkbildene viser mest lav."
+                         },
+    "Sorbus (hybrider)":  {
+                              "blad":  "File:Sorbus americana 15-p.bot-sorbu.amer-34.jpg",
+                              "blomst":  "File:Biene auf Blüte.JPG",
+                              "frukt":  "File:Sorbus sp. Bic 01.jpg",
+                              "bark":  "File:Borke von Meyers Mehlbeere, Külsheim, 13. Oktober 2012.jpg",
+                              "merknad":  "Bildene er fra hele slekten Sorbus, ikke en bestemt hybrid. Bark 1-4 viser bær i snø."
+                          },
+    "Betula pendula":  {
+                           "blad":  "File:Betula oycoviensis kz01.jpg",
+                           "frukt":  "File:Betula oycoviensis kz02.jpg",
+                           "bark":  "File:Betula pendula (2).JPG",
+                           "merknad":  "Ingen blomsterrad."
+                       },
+    "Betula pubescens":  {
+                             "blad":  "File:Betula pubescens sl42.jpg",
+                             "blomst":  "File:Betula pubescens RF.jpg",
+                             "frukt":  "File:Betula pubescens var. pumila.jpg",
+                             "bark":  "File:Glasbjörk (Betula pubescens), bark, Väsmestorps naturreservat 2023-05-08 (2387).jpg",
+                             "merknad":  "Fruktbildet er middels, rakla er liten i bildet."
+                         },
+    "Prunus avium":  {
+                         "blad":  "File:Prunus avium 05.2025 (1).jpg",
+                         "frukt":  "File:Benimarfull, cireres a l\u0027arbre.jpg",
+                         "bark":  "File:Prunus avium 05.2025 (2).jpg",
+                         "merknad":  "Blomsterbildene viser hele trær."
+                     },
+    "Alnus glutinosa":  {
+                            "blad":  "File:20200531Alnus glutinosa2.jpg",
+                            "frukt":  "File:Alnus glutinosa (Schwarzerle).jpg",
+                            "bark":  "File:Pörtschach Hans Pruscha-Weg Park Schwarzerle Borke 17122021 1914.jpg",
+                            "merknad":  "Ingen blomsterrad."
+                        },
+    "Pyrus salicifolia":  {
+                              "blomst":  "File:Pyrus salicifolia kz03.jpg",
+                              "frukt":  "File:Pyrus salicifolia - Kew 51.jpg",
+                              "merknad":  "Ingen blad- eller barkrad. Bladene synes godt på fruktbildet."
+                          },
+    "Prunus serrulata":  {
+                             "blomst":  "File:Cerisier rose.jpg",
+                             "bark":  "File:20140319Prunus serrulata4.jpg",
+                             "merknad":  "Bladraden viser bare blomster. Ingen fruktrad."
+                         },
+    "Prunus (hybrider)":  {
+                              "blad":  "File:Prunus ceylanica P1130770 03.jpg",
+                              "blomst":  "File:2023-03-29 13 43 22 Flowering cherry flowers along Aquetong Lane in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                              "bark":  "File:2021-03-03 10 19 50 Cherry bark within the woodlands along the West Branch Shabakunk Creek in Ewing Township, Mercer County, New Jersey.jpg",
+                              "merknad":  "Bildene er fra hele slekten Prunus. Fruktbildene viser plommer i skåler."
+                          },
+    "Malus (prydepler)":  {
+                              "blomst":  "File:2023-05-11 18 04 05 New leaves and flower on a late-blooming Crabapple along Tina Drive in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                              "frukt":  "File:2025-12-27 08 19 30 Crab apples coated in glaze ice along Aquetong Lane in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                              "bark":  "File:Siemianowice Malus domestica bark.jpg",
+                              "merknad":  "Bildene er fra hele slekten Malus. Blomsterraden viser hele trær, blomsten er hentet fra bladraden. Ingen gode bladbilder."
+                          },
+    "Caragana arborescens":  {
+                                 "blad":  "File:Korina 2017-04-02 Caragana arborescens 3.jpg",
+                                 "blomst":  "File:Caragana arborescens Karagana syberyjska 2022-05-03 02.jpg",
+                                 "frukt":  "File:Caragana arborescens fruits.jpg",
+                                 "bark":  "File:Caragana arborescens f004.jpg"
+                             },
+    "Catalpa bignonioides":  {
+                                 "blad":  "File:Atlas roslin pl Surmia bignoniowa 10324 6636.jpg",
+                                 "blomst":  "File:20140612Catalpa bignonioides2.jpg",
+                                 "frukt":  "File:Catalpa bignonioides-IMG 5813.jpg",
+                                 "bark":  "File:Catalpa bignonioides in Jardin botanique de la Charme.jpg"
+                             },
+    "Ginkgo biloba":  {
+                          "blad":  "File:Feuilles de Gingko Biloba.jpg",
+                          "bark":  "File:Ginkgo biloba, bas, b, Manie van der Schijff BT.jpg",
+                          "merknad":  "Fruktbildene viser bare frø på bakken (frukt 1 er skarpt, hvis det er ønsket likevel)."
+                      },
+    "Magnolia stellata":  {
+                              "blad":  "File:Magnolia stellata in Christchurch Botanic Gardens.jpg",
+                              "blomst":  "File:2019-03-28 17 16 21 Star Magnolia blossoms along Kinross Circle in the Chantilly Highlands section of Oak Hill, Fairfax County, Virginia.jpg",
+                              "frukt":  "File:2019-09-01 14 52 07 Ripe fruit of a Star Magnolia along Tranquility Court in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+                              "bark":  "File:Magnolia stellata trunk.jpg",
+                              "merknad":  "Blomsterbildet er middels (rosa sort, litt på avstand). De andre viser hele busker."
+                          },
+    "Magnolia (hybrider)":  {
+                                "blomst":  "File:City of London Cemetery Magnolia flower 2.jpg",
+                                "frukt":  "File:Magnolia Fruit Virginia.jpg",
+                                "bark":  "File:Sweetbay Magnolia Magnolia virginiana Bark Horizontal.JPG",
+                                "merknad":  "Bildene er fra hele slekten Magnolia. Bladbildene er for tette utsnitt eller andre arter."
+                            },
+    "Robinia pseudoacacia":  {
+                                 "blad":  "File:Ac. pseud.-hoja-3.jpg",
+                                 "frukt":  "File:2024-01-27 14 40 43 Black Locust seed pod on the grounds of the Mountain View Golf Course in Ewing Township, Mercer County, New Jersey.jpg",
+                                 "bark":  "File:2023-06-19 11 18 53 Bark on a large Black Locust within the forest in Ann M. Banchoff Park in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                                 "merknad":  "Blomsterbildene viser hele trær på avstand."
+                             },
+    "Cercidiphyllum japonicum":  {
+                                     "blad":  "File:Cercidiphyllum japonicum in Eastwoodhill Arboretum (6).jpg",
+                                     "blomst":  "File:Cercidiphyllum japonicum kz02.jpg"
+                                 },
+    "Salix caprea \u0027Kilmarnock\u0027":  {
+                                                "blad":  "File:20171016Salix caprea4.jpg",
+                                                "blomst":  "File:20140302Salix caprea02.jpg",
+                                                "frukt":  "File:20140424Salix caprea2.jpg",
+                                                "bark":  "File:Salix caprea goat pussy willow trunk at Easton Lodge Gardens, Little Easton, Essex, England.jpg",
+                                                "merknad":  "Bildene viser vanlig selje, ikke hengeformen. Bladbildene er nesten bare høstblader; blad 5 er det grønneste."
+                                            },
+    "Dasiphora fruticosa":  {
+                                "blomst":  "File:Dasiphora fruticosa - Shrubby Cinquefoil on way from Gangria to Hemkund at Valley of Flowers National Park - during LGFC - VOF 2019 (2).jpg",
+                                "frukt":  "File:Dasiphora fruticosa 2018-11-10 4681.jpg"
+                            },
+    "Potentilla tridentata":  {
+                                  "merknad":  "Kategorien er hele slekten Potentilla. Bildene viser andre arter (røde og gule blomster, røde bær), ikke tretannmure."
+                              },
+    "Ligustrum vulgare":  {
+                              "blad":  "File:Ligustrum vulgare in Aveyron (17).jpg",
+                              "blomst":  "File:20140526Ligustrum vulgare.jpg",
+                              "frukt":  "File:20161023Ligustrum vulgare1.jpg"
+                          },
+    "Ribes alpinum":  {
+                          "blad":  "File:Ribes alpinum kz07.jpg",
+                          "blomst":  "File:Ribes alpinum kz09.jpg",
+                          "frukt":  "File:Ribes alpinum - berries (aka).jpg",
+                          "merknad":  "Ingen bladrad; blomst 1 viser bladene tydelig."
+                      },
+    "Spiraea betulifolia":  {
+                                "frukt":  "File:Spiraea betulifolia - birchleaf spirea - 52931666242.jpg"
+                            },
+    "Spiraea japonica":  {
+                             "blomst":  "File:Flower, Japanese Meadowsweet - Flickr - nekonomania.jpg"
+                         },
+    "Syringa vulgaris":  {
+                             "blad":  "File:20200907Syringa vulgaris2.jpg",
+                             "blomst":  "File:20150429Syringa vulgaris4.jpg",
+                             "frukt":  "File:20151225Syringa vulgaris.jpg",
+                             "bark":  "File:Korina 2016-10-15 Syringa vulgaris 5.jpg",
+                             "merknad":  "Bark 3-5 har ekorn som hovedmotiv."
+                         },
+    "Syringa wolfii":  {
+                           "merknad":  "Kategorien er hele slekten Syringa. Bildene viser andre syriner (hvite blomster, gule høstblader), ikke S. wolfii."
+                       },
+    "Syringa (hybrider)":  {
+                               "frukt":  "File:20160623Syringa vulgaris2.jpg",
+                               "merknad":  "Kategorien er hele slekten Syringa. Bladene er gule høstblader, blomstene er andre arter eller i vase. Frukt 3 er vanlig syrin, usikkert om det passer."
+                           },
+    "Buddleja davidii":  {
+                             "blad":  "File:Buddleja davidii in Plants in Dunedin Botanic Garden 15.jpg",
+                             "blomst":  "File:20210731Buddleja davidii2.jpg",
+                             "frukt":  "File:Buddleja davidii 2019-12-13 5658.jpg",
+                             "bark":  "File:Buddleja davidii branch.jpg",
+                             "merknad":  "Blad 1 viser mest barken på en grein."
+                         },
+    "Hydrangea macrophylla":  {
+                                  "merknad":  "Bare bilder av en vissen busk på avstand."
+                              },
+    "Hydrangea paniculata":  {
+                                 "blad":  "File:Starr 080117-1945 Hydrangea paniculata.jpg",
+                                 "merknad":  "Blad 1-3 har flikete blader og ser ut som en annen hortensia."
+                             },
+    "Abelia mosanensis":  {
+                              "merknad":  "Kategorien er hele slekten Abelia. Sommerfugl er hovedmotiv, og arten er trolig en annen."
+                          },
+    "Cornus alba":  {
+                        "blad":  "File:20250905Cornus alba1.jpg",
+                        "blomst":  "File:20150515Cornus alba4.jpg",
+                        "frukt":  "File:20150814Cornus alba.jpg",
+                        "bark":  "File:20151224Cornus alba.jpg",
+                        "merknad":  "Ingen bladrad; blomst 4 viser bladene tydelig."
+                    },
+    "Corylus avellana":  {
+                             "blad":  "File:20160928Corylus avellana2.jpg",
+                             "blomst":  "File:Corylus avellana male and female flowers 2.jpg",
+                             "frukt":  "File:20180620Corylus avellana2.jpg",
+                             "bark":  "File:Hazel (Corylus avellana) lenticels.JPG"
+                         },
+    "Cotinus coggygria":  {
+                              "blad":  "File:Cotinus coggygria Villamontagna 02.jpg",
+                              "blomst":  "File:Скумпия соцветие 14-05-2024 Саратов.jpg",
+                              "frukt":  "File:Скумпия плоды и клопы-солдатики 17-09-2024 Саратов.jpg"
+                          },
+    "Forsythia × intermedia":  {
+                                   "blad":  "File:2020-07-04 16 46 14 Leaves in mid-summer on a forsythia along Tranquility Court in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+                                   "blomst":  "File:2023-09-21 12 59 46 Leaves and out-of-season flowers on a forsythia along Windybush Way in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                                   "merknad":  "Blomsterraden viser hele busker; blad 1 er et nærbilde av blomstene."
+                               },
+    "Kolkwitzia amabilis":  {
+                                "blad":  "File:Kolkwitzia amabilis in Jardin botanique de la Charme 01.jpg",
+                                "blomst":  "File:Kolkwitzia amabilis fleurs Périgueux (2).jpg",
+                                "frukt":  "File:Kolkwitzia amabilis kz01.jpg",
+                                "bark":  "File:Kolkwitzia amabilis Kolkwicja chińska 2024-05-10 03.jpg"
+                            },
+    "Philadelphus coronarius":  {
+                                    "blomst":  "File:Bauernjasmin Samstag 22. Juni 2019 (4).JPG",
+                                    "frukt":  "File:Philadelphus coronarius 2021-09-01 9644.jpg"
+                                },
+    "Physocarpus opulifolius":  {
+                                    "blomst":  "File:Korina 2017-06-04 Physocarpus opulifolius 3.jpg",
+                                    "frukt":  "File:Physocarpus opulifolius - ninebark 0170.jpg"
+                                },
+    "Sambucus nigra":  {
+                           "blad":  "File:20180505Sambucus nigra2.jpg",
+                           "blomst":  "File:2025-05-23 Am Heidesee in Kirchhellen 1150218.jpg",
+                           "frukt":  "File:Reife Früchte des Schwarzen Holunder.JPG",
+                           "bark":  "File:Ruhland, Wald hinter Parkstr. 9, Schwarzer Holunder, Rinde, 01.jpg"
+                       },
+    "Viburnum opulus":  {
+                            "blad":  "File:(ms) Viburnum opulus 2.jpg",
+                            "blomst":  "File:20260510Viburnum opulus2.jpg",
+                            "frukt":  "File:20150701Viburnum opulus4.jpg",
+                            "bark":  "File:(ms) Viburnum opulus 10.jpg"
+                        },
+    "Salix \u0027Brekkavier\u0027":  {
+                                         "blomst":  "File:Sauce con el polen amarillo.jpg",
+                                         "merknad":  "Bildene er fra den generelle Salix-kategorien, ikke sikkert riktig sort. Barkbildene viser hele trær."
+                                     },
+    "Frangula alnus":  {
+                           "blad":  "File:Frangula alnus Kruszyna pospolita Rezerwat 2022-06-21 01.jpg",
+                           "blomst":  "File:Frangula alnus sl7.jpg",
+                           "frukt":  "File:Frangula alnus 2140826a.jpg",
+                           "bark":  "File:FrangulaAlnus7.jpg",
+                           "merknad":  "Bladbildet ligger i blomsterraden."
+                       },
+    "Malus domestica":  {
+                            "blad":  "File:Rogačevski jabolka (21).JPG",
+                            "blomst":  "File:2015 Kwiatostan jabłoni domowej.jpg",
+                            "frukt":  "File:Pörtschach Winklern 10.-Oktober-Straße 67 Kronprinz Rudolf-Jungäpfel 17062024 1130.jpg",
+                            "bark":  "File:GT Apple.jpg",
+                            "merknad":  "Fruktbildet viser små epler på greina, litt på avstand."
+                        },
+    "Pyrus communis":  {
+                           "blad":  "File:Pear Leaf.jpg",
+                           "blomst":  "File:Beilstein - Billensbach - Biene auf Birnenblüte.jpg",
+                           "frukt":  "File:3 x Conference pear 2017 A.jpg",
+                           "merknad":  "Fruktbildet er pærer mot hvit bakgrunn, ikke på treet."
+                       },
+    "Prunus cerasus":  {
+                           "blad":  "File:Prunus cerasus 2429.JPG",
+                           "blomst":  "File:Cherry flowers (Prunus cerasus).jpg",
+                           "frukt":  "File:Morello Cherries (11530343543).jpg",
+                           "bark":  "File:Prunus cerasus Montmorency tree bark 21.jpg"
+                       },
+    "Prunus domestica":  {
+                             "blad":  "File:Prunus domestica (14014811180).jpg",
+                             "merknad":  "Blomsterbildene ser ut til å vise andre Prunus-arter (rosa blomster) eller hele trær."
+                         },
+    "Aronia melanocarpa":  {
+                               "blomst":  "File:Atlas roslin pl Aronia czarna 11249 6388.jpg",
+                               "frukt":  "File:Aronia melanocarpa 15-p.bot-aroni.melano-37.jpg"
+                           },
+    "Hippophae rhamnoides":  {
+                                 "blad":  "File:20171015Hippophae rhamnoides2.jpg",
+                                 "blomst":  "File:20150324Hippophae rhamnoides4.jpg",
+                                 "frukt":  "File:20151024Hippophae rhamnoides4.jpg",
+                                 "bark":  "File:20140216Hippophae rhamnoides06.jpg"
+                             },
+    "Ribes grossularia":  {
+                              "merknad":  "Bildene er fra den generelle Ribes-kategorien og viser rips og andre arter, ikke stikkelsbær. Bladbildene viser sykdom."
+                          },
+    "Ribes nigrum":  {
+                         "blomst":  "File:Ribesnigrumflower.jpg",
+                         "frukt":  "File:Blackcurrant drops.jpg"
+                     },
+    "Ribes rubrum":  {
+                         "blad":  "File:Leaves bokeh.jpg",
+                         "blomst":  "File:20160507Ribes rubrum2.jpg",
+                         "frukt":  "File:Ribes rubrum (red) Hedemora 03.jpg"
+                     },
+    "Vaccinium corymbosum":  {
+                                 "blad":  "File:Highbush Blueberry Vaccinium corymbosum Leaves 3008px.jpg",
+                                 "blomst":  "File:Vaccinium corymbosum.R.H (14).jpg",
+                                 "frukt":  "File:Blaubeeren Makro 2.jpg"
+                             },
+    "Vaccinium vitis-idaea":  {
+                                  "blad":  "File:Vaccinium vitis-idaea kz4.jpg",
+                                  "blomst":  "File:Lingonberry (Tyttebær) (Vaccinium vitis-idaea) - Tromsø, Norway 2023-07-08 (03).jpg",
+                                  "frukt":  "File:Cowberries (6100998084).jpg"
+                              },
+    "Rubus fruticosus":  {
+                             "blad":  "File:Rubus fruticosus in Aveyron (6).jpg",
+                             "frukt":  "File:2018-08-12 Blackberry fruits (Rubus fruticosus), Paston way footpath, Gimingham.JPG"
+                         },
+    "Rubus idaeus":  {
+                         "blomst":  "File:Rubus idaeus kz04.jpg",
+                         "frukt":  "File:Rubus idaeus (35674146393).jpg",
+                         "merknad":  "Fruktbildet er plukkede bringebær, ikke på planten."
+                     },
+    "Vitis vinifera":  {
+                           "blad":  "File:20200930Vitis vinifera7.jpg",
+                           "blomst":  "File:Carignan - inflorescence.jpg"
+                       },
+    "Rheum rhabarbarum":  {
+                              "blad":  "File:Rheum rhabarbarum Victoria 1zz.jpg",
+                              "frukt":  "File:Rheum rhabarbarum kz01.jpg"
+                          },
+    "Asparagus officinalis":  {
+                                  "blomst":  "File:Asparagus officinalis Szparag lekarski 2022-05-22 06.jpg",
+                                  "frukt":  "File:20171015Asparagus officinalis3.jpg"
+                              },
+    "Allium":  {
+                   "blomst":  "File:Allium Iranicum flower.jpg",
+                   "frukt":  "File:Zaden van een Allium (sierui) die rijpen. 10-07-2025. (d.j.b).jpg",
+                   "merknad":  "Bladbildene viser høstet løk i en hånd, ikke levende plante. Blomsten er hvit, med en bie på."
+               },
+    "Brunnera macrophylla":  {
+                                 "merknad":  "Bare laboratoriebilder av frukt med målestokk."
+                             },
+    "Dicentra spectabilis":  {
+                                 "blomst":  "File:BleedingHeart041815.jpg",
+                                 "merknad":  "Kategorien gjelder hele slekten. Fruktbildene er usikker art eller løse frø."
+                             },
+    "Echinacea purpurea":  {
+                               "blomst":  "File:Detailní fotka květiny.jpg",
+                               "frukt":  "File:Lege zadenhouder Echinacea purpurea (zonnehoed). Locatie, tuinreservaat Jonkervallei 01.JPG",
+                               "merknad":  "De andre fruktbildene har fugl som hovedmotiv."
+                           },
+    "Geranium sanguineum":  {
+                                "blomst":  "File:20190914Geranium sanguineum2.jpg",
+                                "frukt":  "File:Geranium sanguineum02.jpg"
+                            },
+    "Geranium":  {
+                     "blad":  "File:20180130Geranium molle1.jpg",
+                     "frukt":  "File:Geranium dissectum fruits.JPG",
+                     "merknad":  "Alle blomsterbildene viser pelargonia, ikke storkenebb."
+                 },
+    "Geum":  {
+                 "blomst":  "File:Tuinen Mien Ruys (actm) 04.jpg",
+                 "frukt":  "File:Yellow Avens (Geum aleppicum) - Kitchener, Ontario 2018-07-14.jpg"
+             },
+    "Paeonia lactiflora":  {
+                               "frukt":  "File:Pivoine de Chine FR 2012.jpg"
+                           },
+    "Phlox paniculata":  {
+                             "blomst":  "File:Hoher Stauden-Phlox (Phlox paniculata) (15253182338).jpg"
+                         },
+    "Hemerocallis":  {
+                         "blomst":  "File:2026-10-17 16 02 43 Daylily blooming out-of-season along Willis Drive in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+                         "frukt":  "File:Лилейник красный созревает плод (Саратов).jpg"
+                     },
+    "Hosta":  {
+                  "blad":  "File:Flickr - brewbooks - Hosta - David F garden (5).jpg",
+                  "blomst":  "File:Funkie bei der Kirche Sankt-Georg in Hattingen.jpg",
+                  "frukt":  "File:Hosta Seedpods (Brackenridge, PA) (5308434406).jpg"
+              },
+    "Salvia nemorosa":  {
+                            "blomst":  "File:Burgundy Candles Sage Macro View PLT-FL-WD-SA-1.jpg",
+                            "merknad":  "Fruktbildene er løse frø på rutepapir."
+                        },
+    "Sedum":  {
+                  "blomst":  "File:Sedum reflexum Tripmadam DSCF1236.JPG",
+                  "frukt":  "File:Sedum acre - fruits.jpg",
+                  "merknad":  "Kategorien gjelder hele slekten, bildene viser lave bergknapp-arter."
+              },
+    "Lavandula angustifolia":  {
+                                   "blomst":  "File:Haren - Mittelstraße + Seniorenzentrum + Lavandula angustifolia 04 ies.jpg",
+                                   "frukt":  "File:Lavandula angustifolia 004.jpg"
+                               },
+    "Parthenocissus vitacea":  {
+                                   "blomst":  "File:20140725Parthenocissus quinquefolia6.jpg",
+                                   "frukt":  "File:20150920Parthenocissus quinquefolia1.jpg",
+                                   "merknad":  "Kategorien gjelder hele slekten, arten er usikker."
+                               },
+    "Actinidia kolomikta":  {
+                                "frukt":  "File:Киш-миш-плоды-на-лиане.jpg"
+                            },
+    "Rosa":  {
+                 "blomst":  "File:2026-07-12 15 13 33 Swamp rose flower near Wargo Pond within the Watershed Reserve in Hopewell Township, Mercer County, New Jersey.jpg",
+                 "frukt":  "File:Aubépines - Loire et Cher 02.JPG",
+                 "bark":  "File:Bark and prickles - Rosa canina.JPG",
+                 "merknad":  "Bladbildene viser hele busker eller røde/mørke blader."
+             },
+    "Rosa \u0027Hurdal\u0027":  {
+                                    "merknad":  "Bildene er fra hele roseslekten (enkle villroser), ikke Hurdalsrose som har fylte rosa blomster."
+                                },
+    "Salix euxina \u0027Bullata\u0027":  {
+                                             "merknad":  "Bare hele trær på avstand, mest i høstfarger."
+                                         },
+    "Tilia × europaea":  {
+                             "blad":  "File:Green leaf with sunlight.jpg",
+                             "blomst":  "File:Lime tree flowers, Salisbury.jpg",
+                             "bark":  "File:Lime bark with sap drill holes made by Greater Spotted Woodpecker. Chapeltoum.jpg",
+                             "merknad":  "Bladbildet er et utsnitt av ett blad."
+                         },
+    "Sorbus koehneana":  {
+                             "blad":  "File:Sorbus koehneana kz04.jpg",
+                             "blomst":  "File:Sorbus koehneana kz02.jpg",
+                             "frukt":  "File:Sorbus koehneana koparreynir.jpg",
+                             "merknad":  "Bladbildet har også blomster."
+                         },
+    "Prunus maackii":  {
+                           "blad":  "File:Tuohituomi - Prunus maackii C IMG 3371.JPG",
+                           "blomst":  "File:Prunus maackii 5zz.jpg"
+                       },
+    "Prunus incisa":  {
+                          "blomst":  "File:Prunus incisa kz05.jpg"
+                      },
+    "Prunus nipponica var. kurilensis":  {
+                                             "blad":  "File:Prunus nipponica 06.jpg",
+                                             "blomst":  "File:Prunus nipponica 04.jpg",
+                                             "merknad":  "Bladbildet viser også umodne bær."
+                                         },
+    "Prunus cerasifera \u0027Nigra\u0027":  {
+                                                "blad":  "File:Weichsel-Pflaume im botanischen Garten München-Nymphenburg 03.jpg",
+                                                "blomst":  "File:Prunus cerasifera C.jpg",
+                                                "bark":  "File:Weichsel-Pflaume im botanischen Garten München-Nymphenburg 02.jpg"
+                                            },
+    "Cotoneaster × suecicus":  {
+                                   "blad":  "File:Cotoneaster suecicus Skogholm 2018-07-09 4567.jpg",
+                                   "frukt":  "File:Cotoneaster suecicus Skogholm 2018-07-09 4568.jpg"
+                               },
+    "Cotoneaster nanshan":  {
+                                "blad":  "File:Cotoneaster nanshan Irga 2019-05-05 03.jpg",
+                                "blomst":  "File:Cotoneaster nanshan Irga 2019-05-05 04.jpg",
+                                "merknad":  "Alle bildene har blomster; annet 1 viser bladene best."
+                            },
+    "Ligustrum ovalifolium":  {
+                                  "blad":  "File:Ligustrum ovalifolium-Troène des haies-Feuilles-20230719.jpg",
+                                  "blomst":  "File:Ligustrum ovalifolium-Troène des haies-20230719.jpg",
+                                  "bark":  "File:Ligustrum ovalifolium roots J1.JPG",
+                                  "merknad":  "Barkbildet viser en gammel, vridd stamme med mose rundt."
+                              },
+    "Spiraea × cinerea":  {
+                              "blad":  "File:Spiraea cinerea Grefsheim 2016-04-19 7574.jpg",
+                              "blomst":  "File:Spiraea cinerea Grefsheim 2016-04-19 7571.jpg"
+                          },
+    "Spiraea × vanhouttei":  {
+                                 "blomst":  "File:Melez ispir.jpg",
+                                 "merknad":  "Annet 2 og 6 viser en fontene, ikke planten."
+                             },
+    "Spiraea nipponica":  {
+                              "blad":  "File:Spiraea nipponica in Ljubljana BG (2).jpg",
+                              "blomst":  "File:Spiraea nipponica var tosaensis kz1.jpg",
+                              "merknad":  "Bladene har litt begynnende høstfarge."
+                          },
+    "Spiraea chamaedryfolia":  {
+                                   "blad":  "File:Spiraea chamaedryfolia var. pilosa 2.JPG",
+                                   "blomst":  "File:Spiraea chamaedryfolia kz02.jpg"
+                               },
+    "Spiraea × billardii":  {
+                                "blomst":  "File:Spiraea ×billardii sl13.jpg",
+                                "merknad":  "Blomsterbildet viser også bladene. Annet 3 er bare en bladkant."
+                            },
+    "Syringa josikaea":  {
+                             "blad":  "File:Bergpark Wilhelmshöhe - Baum 57 2021-06-02 a.JPG",
+                             "blomst":  "File:Syringa josikaea kz01.jpg"
+                         },
+    "Syringa meyeri":  {
+                           "blomst":  "File:Syringa meyeri Palibin 0zz.jpg"
+                       },
+    "Syringa × henryi":  {
+                             "blad":  "File:Syringa henryi 2016-04-19 7613.JPG",
+                             "blomst":  "File:Syringa henryi 2018-05-06 1335.jpg",
+                             "merknad":  "Bladbildet har blomsterknopper i midten."
+                         },
+    "Syringa komarowii subsp. reflexa":  {
+                                             "blad":  "File:Syringa komarowii reflexa kz1.jpg",
+                                             "blomst":  "File:Syringa komarowii kz01.jpg"
+                                         },
+    "Hydrangea arborescens":  {
+                                  "merknad":  "Mest visne høstbilder; annet 3 ser ut som en annen hortensia."
+                              },
+    "Disanthus cercidifolius":  {
+                                    "blad":  "File:Disanthus cercidifolius (leaf s2).jpg",
+                                    "bark":  "File:Disanthus cercidifolius (trunk).JPG",
+                                    "merknad":  "Bare høstfargede blader finnes. Barkbildet har et rødt blad foran stammen."
+                                },
+    "Corylus avellana \u0027Contorta\u0027":  {
+                                                  "blad":  "File:Corylus avellana Contorta 03.JPG",
+                                                  "frukt":  "File:Corylus avellana Contorta 04.JPG",
+                                                  "bark":  "File:Corylus avellana Contorta 1zz.jpg",
+                                                  "merknad":  "Raklene vises bare på hel busk på avstand. Bark = vridd kvist."
+                                              },
+    "Chamaecytisus purpureus":  {
+                                    "blomst":  "File:Chamaecytisus purpureus ENBLA03.jpeg"
+                                },
+    "Deutzia × hybrida":  {
+                              "blomst":  "File:Hohenheim - Deutzia x hybrida 03.jpg"
+                          },
+    "Exochorda × macrantha":  {
+                                  "blomst":  "File:Exochorda the bride C.jpg"
+                              },
+    "Prunus × cistena":  {
+                             "blad":  "File:Prunus x cistena - the purple leaf sand cherry - 52350594804.jpg",
+                             "blomst":  "File:Prunus x cistena - the purple leaf sand cherry - 52350523488.jpg"
+                         },
+    "Prunus pumila var. depressa":  {
+                                        "blad":  "File:Prunus pumila var. depressa 03.jpg",
+                                        "blomst":  "File:Prunus pumila var. depressa kz04.jpg",
+                                        "merknad":  "Bildene gjelder arten Prunus pumila."
+                                    },
+    "Stephanandra incisa":  {
+                                "blad":  "File:Stephanandra incisa 2017-06-06 2945.jpg",
+                                "blomst":  "File:Stephanandra incisa 9.JPG"
+                            },
+    "Symphoricarpos × doorenbosii":  {
+                                         "blad":  "File:Symphoricarpos x doorenbosii Kordes 0zz.jpg",
+                                         "blomst":  "File:Symphoricarpos x doorenbosii (Doorenbos Coralberry) (28610944653).jpg",
+                                         "frukt":  "File:Symphoricarpos doorenbossi Mother of Pearl A.jpg",
+                                         "merknad":  "Blomsterbildet har en humle i kanten."
+                                     },
+    "Weigela florida":  {
+                            "blad":  "File:Weigela florida-Weigélie fleurie-Feuilles-20211018.jpg",
+                            "blomst":  "File:Weigela florida-Weigélie fleurie-Fleurs-20211018.jpg"
+                        },
+    "Salix purpurea \u0027Nana\u0027":  {
+                                            "blad":  "File:Salix purpurea Nana 2017-05-05 9359.jpg",
+                                            "bark":  "File:Salix purpurea Nana 2017-05-05 9360.jpg",
+                                            "merknad":  "Bark = greiner nede i busken."
+                                        },
+    "Salix lanata":  {
+                         "blad":  "File:Salix lanata Cairn Gorm 02.jpg",
+                         "blomst":  "File:Ullvide i Abisko nationalpark.jpg"
+                     },
+    "Salix integra \u0027Hakuro-nishiki\u0027":  {
+                                                     "blad":  "File:Salix integra Hakuro Nishiki (4).JPG",
+                                                     "merknad":  "Annet 1-3 viser den grønne arten, ikke sorten. Annet 6 er litt uskarpt, men viser de hvitbrokete bladene."
+                                                 },
+    "Salix helvetica":  {
+                            "blad":  "File:Salix helvetica(b).JPG",
+                            "blomst":  "File:Salix helvetica 001.jpg",
+                            "frukt":  "File:Salix helvetica (2).JPG",
+                            "merknad":  "Frukt = rakle med frøull."
+                        },
+    "Ribes glandulosum":  {
+                              "blad":  "File:Ribes glandulosum NRCS-2.jpg",
+                              "merknad":  "Blomster og bær er for små i bildene."
+                          },
+    "Ribes × nidigrolaria":  {
+                                 "blomst":  "File:Jostabeerenblüten.jpg",
+                                 "frukt":  "File:Ribes nidigrolaria fruits.jpg"
+                             },
+    "Astilbe":  {
+                    "blomst":  "File:Астильба два яркорозовых соцветия (Саратов).jpg"
+                },
+    "Coreopsis verticillata":  {
+                                   "blomst":  "File:輪葉金雞菊 Coreopsis verticillata -香港花展 Hong Kong Flower Show- (25867843861).jpg"
+                               },
+    "Leucanthemum × superbum":  {
+                                    "blomst":  "File:Leucanthemum superbum J2.jpg",
+                                    "merknad":  "Annet 5 ser ut til å være en annen plante."
+                                }
+}

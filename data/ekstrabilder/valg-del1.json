@@ -1,0 +1,23 @@
+{
+  "Fagus sylvatica": { "blad": "blad 2", "blomst": "blomst 1", "frukt": "frukt 4", "bark": "bark 2" },
+  "Fagus sylvatica f. purpurea": { "blad": "frukt 1", "blomst": "blomst 4", "frukt": "frukt 6", "bark": "bark 2", "merknad": "Bladraden viser grønn bøk og rosa 'Tricolor'. Bladbildet er hentet fra fruktraden (mørkrøde blader)." },
+  "Carpinus betulus": { "blad": "blad 5", "blomst": null, "frukt": "frukt 1", "bark": "bark 1", "merknad": "Blomsterbildene viser hele trær." },
+  "Acer platanoides": { "blad": "blad 2", "blomst": null, "frukt": "frukt 2", "bark": "bark 6", "merknad": "Blomsterbildene viser hele trær." },
+  "Acer palmatum": { "blad": "frukt 2", "blomst": null, "frukt": "frukt 3", "bark": "bark 2", "merknad": "Ingen bladrad, bladbildet er hentet fra fruktraden. Blomsterbildene viser hele trær." },
+  "Larix kaempferi": { "blad": "frukt 4", "blomst": null, "frukt": "frukt 1", "bark": "bark 2", "merknad": "Bladraden har bare gule høstnåler. Grønne nåler er hentet fra fruktraden." },
+  "Sorbus aucuparia": { "blad": null, "blomst": "blomst 3", "frukt": "frukt 3", "bark": "bark 3", "merknad": "Ingen bladrad. De fleste barkbildene viser mest lav." },
+  "Sorbus (hybrider)": { "blad": "blad 5", "blomst": "blomst 1", "frukt": "frukt 1", "bark": "bark 5", "merknad": "Bildene er fra hele slekten Sorbus, ikke en bestemt hybrid. Bark 1-4 viser bær i snø." },
+  "Betula pendula": { "blad": "blad 3", "blomst": null, "frukt": "frukt 1", "bark": "bark 2", "merknad": "Ingen blomsterrad." },
+  "Betula pubescens": { "blad": "blad 2", "blomst": "blomst 4", "frukt": "frukt 2", "bark": "bark 3", "merknad": "Fruktbildet er middels, rakla er liten i bildet." },
+  "Prunus avium": { "blad": "blad 1", "blomst": null, "frukt": "frukt 2", "bark": "bark 1", "merknad": "Blomsterbildene viser hele trær." },
+  "Alnus glutinosa": { "blad": "blad 6", "blomst": null, "frukt": "frukt 4", "bark": "bark 2", "merknad": "Ingen blomsterrad." },
+  "Pyrus salicifolia": { "blad": null, "blomst": "blomst 1", "frukt": "frukt 2", "bark": null, "merknad": "Ingen blad- eller barkrad. Bladene synes godt på fruktbildet." },
+  "Prunus serrulata": { "blad": null, "blomst": "blomst 3", "frukt": null, "bark": "bark 2", "merknad": "Bladraden viser bare blomster. Ingen fruktrad." },
+  "Prunus (hybrider)": { "blad": "blad 4", "blomst": "blomst 3", "frukt": null, "bark": "bark 6", "merknad": "Bildene er fra hele slekten Prunus. Fruktbildene viser plommer i skåler." },
+  "Malus (prydepler)": { "blad": null, "blomst": "blad 4", "frukt": "frukt 6", "bark": "bark 1", "merknad": "Bildene er fra hele slekten Malus. Blomsterraden viser hele trær, blomsten er hentet fra bladraden. Ingen gode bladbilder." },
+  "Caragana arborescens": { "blad": "blad 3", "blomst": "blomst 5", "frukt": "frukt 6", "bark": "bark 2" },
+  "Catalpa bignonioides": { "blad": "blad 1", "blomst": "blomst 3", "frukt": "frukt 6", "bark": "bark 4" },
+  "Ginkgo biloba": { "blad": "blad 6", "blomst": null, "frukt": null, "bark": "bark 2", "merknad": "Fruktbildene viser bare frø på bakken (frukt 1 er skarpt, hvis det er ønsket likevel)." },
+  "Magnolia stellata": { "blad": "blad 2", "blomst": "blomst 2", "frukt": "frukt 4", "bark": "bark 3", "merknad": "Blomsterbildet er middels (rosa sort, litt på avstand). De andre viser hele busker." },
+  "Magnolia (hybrider)": { "blad": null, "blomst": "blomst 2", "frukt": "frukt 5", "bark": "bark 4", "merknad": "Bildene er fra hele slekten Magnolia. Bladbildene er for tette utsnitt eller andre arter." }
+}
